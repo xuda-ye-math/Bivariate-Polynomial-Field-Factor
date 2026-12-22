@@ -1,0 +1,153 @@
+\section{A random projection of logarithmic derivatives}\label{sec:projection}
+% PP 3_ordinary/2_moments
+Fix a regular fiber as in Section~\ref{sec:local}. We take
+\begin{equation}\label{eq:precision}
+  a=1+\lceil16n/e\rceil,\qquad P=\pi^a,\qquad
+  16n+e\Le m=ae<16n+2e.
+\end{equation}
+At this precision abbreviate $F_i(P)$ to $F_i$. Following
+\citet[Section~3]{YZ}, for $z\in\mathbb F_p^r$ write
+\begin{equation}\label{eq:derivatives}
+  D_i=(F_i)_Y\prod_{j\ne i}F_j\bmod P,\qquad
+  D(z;P)=\sum_{i=1}^r z_iD_i\bmod P.
+\end{equation}
+Subscripts on polynomials denote partial derivatives.
+We identify polynomials of $Y$-degree below $n$ with their vectors
+of coefficients in increasing degree order.
+
+\begin{lemma}\label{lem:derivatives}
+For each block $C$ of $g$ and every local index $i$ we have
+\begin{equation}\label{eq:component}
+  \sum_{j\in C}D_j\equiv (f/g)g_Y\pmod P,\qquad
+  D(z;P)\equiv z_i f_Y\pmod{(P,F_i)}.
+\end{equation}
+If $z\in W$, the representative $D(z;P)$ has total degree less
+than $n$.
+\end{lemma}
+
+\begin{proof}
+Differentiate \eqref{eq:block} in $Y$ and multiply by the complementary
+product. On the component of $F_i$ only the $i$-th term of the product
+derivative in \eqref{eq:lift} survives. For $z\in W$ the sum is a
+linear combination of the block sums. Their representatives
+$(f/g)g_Y$ have total degree below $n<m$.
+\end{proof}
+
+\subsection{One pairing per local factor}
+For a vector $u$ of $n$ polynomials in $T$ of degree below $m$,
+use the moments
+\begin{equation}\label{eq:moments}
+  \theta_j(u,z)=[T^{-1-j}]\frac{\langle u,D(z;P)\rangle}{P},
+  \qquad j\Ge0.
+\end{equation}
+We take Laurent coefficients at infinity. Reducing the numerator
+modulo $P$ only changes the polynomial part.
+
+\begin{lemma}\label{lem:projection}
+For fixed $u$, the first $6r$ moments as linear forms in $z$ can
+be computed from the lifted tree in $\widetilde O(mn\log q)$
+bit operations.
+\end{lemma}
+
+\begin{proof}
+Use the transposed product tree of \citet[Lemma~3.3]{YZ} over
+$L[T]/(P)$. Give the root the functional with weights $u$. At a
+child, first multiply its argument by the sibling product and then
+apply the parent functional. For parent weights $a_j$ and sibling
+coefficients $b_k$ the child weights are $\sum_k a_{j+k}b_k$,
+obtained by one reversed convolution. At leaf $i$ apply the resulting
+functional to $(F_i)_Y$. The sibling products on the path give
+exactly the other factors in \eqref{eq:derivatives}.
+
+At each depth the degrees sum to at most $n$. Each of the $r$ resulting
+residues gives its whole column of moments by reversed series division
+by $P$ at infinity. Since $6r<m$, the divisions fit the same bound.
+\end{proof}
+
+Choose the entries of $u$ independently and uniformly among
+polynomials of degree less than $m-n-r$. The first test is
+\begin{equation}\label{eq:first}
+  \theta_j(u,z)=0,\qquad 0\Le j<r.
+\end{equation}
+Its matrix has $r$ rows over $L$. We take solutions over
+$\mathbb F_p$ throughout.
+
+\begin{lemma}\label{lem:denominator}
+Every $z\in W$ passes \eqref{eq:first}. For fixed $z$, consider
+the $L$-linear map from the allowed weights $u$ to the $r$ moments.
+If its rank is $r$, the probability of passing is $q^{-r}$.
+Otherwise there are $0\ne\Delta\in L[T]$ and $A\in L[T,Y]$ with
+\begin{equation}\label{eq:denominator}
+  \Delta D(z;P)\equiv A\pmod P,\qquad
+  \ell=\deg\Delta<r,\qquad \deg_T A<n+r,\qquad \deg_Y A<n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $z\in W$ the numerator in \eqref{eq:moments} has degree at most
+$m-r-2$ by Lemma~\ref{lem:derivatives}. Thus all tested moments
+vanish. A surjective map sends uniform weights to the uniform
+distribution on $L^r$.
+
+In the remaining case take the coefficients of a nonzero dependence
+among the forms in $u$ as the coefficients of $\Delta$ in increasing
+order. Put $A=\Delta D(z;P)\bmod P$. Then
+$[T^{-1}](\langle u,A\rangle/P)=0$ for every allowed $u$.
+Setting a single entry of $u$ to
+$T^i$ for $0\Le i<m-n-r$ shows that the first $m-n-r$ negative
+coefficients of $([Y^k]A)/P$ vanish for every $k<n$. A nonzero
+numerator of degree $v$ has leading exponent $v-m$ after division.
+Hence $v<n+r$.
+\end{proof}
+
+The relation \eqref{eq:denominator} depends only on $z$ and the
+lifted factors. The algorithm need not find it. Put $B=\Delta f_Y$.
+Since $f$ has a regular fiber, $B$ is invertible in $L(T)[Y]/(f)$.
+For every root $\alpha$ of $\pi$ the $n$ simple roots of
+$f(\alpha,Y)$ lift uniquely to branches $Y=\phi(T)$ over
+$\overline L[[T-\alpha]]$ by Lemma~\ref{lem:lift}.
+On the branch of local index $i$, \eqref{eq:component} gives
+\begin{equation}\label{eq:branch}
+  A(T,\phi(T))-z_iB(T,\phi(T))\equiv0\pmod{(T-\alpha)^a}.
+\end{equation}
+Here the map $T\bmod\pi\mapsto\alpha$ identifies the residual
+indices. Since $f_Y$ is a unit there and
+$\operatorname{ord}_\alpha\Delta\Le(r-1)/e<a$, the quotient
+$A/B$ is regular on this branch with value $z_i$.
+
+\subsection{Large characteristic}
+\begin{lemma}\label{lem:tangent}
+If $p>3n^2$, every $z$ satisfying \eqref{eq:denominator} belongs to
+$W$.
+\end{lemma}
+
+\begin{proof}
+Consider the tangent derivation and the numerator of the derivative
+of $A/B$,
+\begin{equation*}
+  \mathcal D=f_Y\partial_T-f_T\partial_Y,\qquad
+  H=B\mathcal D A-A\mathcal D B.
+\end{equation*}
+We have $\deg A\Le2n+r-2$, $\deg B\Le2n-2$ and $\deg H<6n$.
+On a branch, $\mathcal D$ acts as $f_Y$ times differentiation in
+$T$. Replacing $A$ by $A-z_iB$ leaves $H$ unchanged. Thus
+\eqref{eq:branch} gives order at least $a-1$ for $H$ on each branch.
+
+Divide $H$ by $f$ in $Y$. At every $\alpha$ the Vandermonde matrix
+of the branches is invertible over $\overline L[[T-\alpha]]$
+because their constant terms are distinct. Each coefficient of the
+remainder is therefore divisible by $(T-\alpha)^{a-1}$ for every
+$\alpha$, hence by $\pi^{a-1}$. Its degree is below $6n$ by monic
+division. Since $e(a-1)\Ge16n$, the remainder vanishes.
+
+The derivative of $A/B$ on each branch is zero. Its series has
+constant term $z_i$ and all its positive exponents are multiples
+of $p$. Consequently $A-z_iB$ has order at least $p$ on that
+branch. Let $g$ be the monic irreducible factor of $f$ over $L$
+containing the branch. If $g$ did not divide $A-z_iB$, the
+resultant would be nonzero of degree at most $3n^2$ by
+Lemma~\ref{lem:resultant}. As a product over the branches of $g$
+it has order at least $p$ at $\alpha$, a contradiction.
+Thus $A/B=z_i$ on $g$. All indices in each block have the same
+coordinate.
+\end{proof}

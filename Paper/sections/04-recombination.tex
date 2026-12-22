@@ -1,0 +1,231 @@
+\section{Recombination in small characteristic}\label{sec:recombination}
+% PP 3_ordinary/3_kernel, 3_ordinary/4_squarefree
+Suppose $q>(n+2)^{100}$. For $p\Le3n^2$ a derivative can vanish
+on a nonconstant $p$-th power of small degree. Instead we use the
+fact that a root of $x^p=x$ in any field of characteristic $p$
+belongs to the prime field. We must test this condition using the
+lifted data, without knowing $\Delta$ in \eqref{eq:denominator}.
+
+For example, over a field of characteristic $17$ take
+$f=Y^{17}-Y-T$ and $\pi=T$. This polynomial is irreducible
+since it is linear and monic up to sign in $T$. Its $17$ branches
+modulo $T^{273}$ are $Y=i-T-T^{17}$ for $i\in\mathbb F_{17}$.
+For $z_i=i$, evaluation on these branches in \eqref{eq:component}
+gives $D(z;P)=-(Y+T+T^{17})$ by interpolation. Thus the numerator
+in \eqref{eq:moments} has degree at most $m-r-1$ for every allowed
+$u$. All $r$ moments vanish although $z$ is nonconstant on the
+single block.
+
+\subsection{Additional fibers}
+Take $s=6r$ independent uniform points $\tau_1,\ldots,\tau_s\in L$,
+conditioned on distinctness and regularity of all the fibers.
+Write $Z=\prod_{j=1}^s(T-\tau_j)$. Independently draw a uniform
+$b_j$ in each algebra $L[Y]/(f(\tau_j,Y))$. With the trace to $L$
+on this algebra set
+\begin{equation}\label{eq:traces}
+  \mu_j(H)=\operatorname{Tr}(b_j H/f_Y),\qquad
+  \nu_j(H)=\operatorname{Tr}(b_j^p H/f_Y).
+\end{equation}
+The derivative is evaluated on the corresponding fiber and is a unit
+there. The new choices are independent of the weights in
+\eqref{eq:first}.
+
+Interpolate a vector $I_\mu$ of $n$ polynomials in $T$, each of
+degree below $s$, by prescribing
+\begin{equation*}
+  \langle I_\mu(\tau_j),H\rangle=Z'(\tau_j)\mu_j(H)
+  \qquad(\deg H<n,\ H\in L[Y]).
+\end{equation*}
+It suffices to take $H=1,Y,\ldots,Y^{n-1}$. Let $u_\mu$ be the
+polynomial part of $P I_\mu/Z$ at infinity, entry by entry. Its
+entries have degree below $m$. Define an $s$ by $r$ matrix $H_\mu$
+over $L$ by the invertible Vandermonde system
+\begin{equation}\label{eq:vandermonde}
+  \sum_{j=1}^s\tau_j^k(H_\mu z)_j=\theta_k(u_\mu,z),
+  \qquad 0\Le k<s.
+\end{equation}
+Use $\nu$ similarly to obtain $H_\nu$.
+A superscript $[p]$ denotes entrywise $p$-th powers. Our second
+test is
+\begin{equation}\label{eq:second}
+  (H_\nu-H_\mu^{[p]})z=0.
+\end{equation}
+
+\begin{lemma}\label{lem:transfer}
+For $z,\Delta,A,\ell$ as in \eqref{eq:denominator}, put
+\begin{equation*}
+  U=\ker(\tau_j^k)_{0\Le k<s-\ell,\ 1\Le j\Le s}\subseteq L^s.
+\end{equation*}
+Then $\dim_L U=\ell$ and
+\begin{equation}\label{eq:transfer}
+  \bigl(\Delta(\tau_j)(H_\mu z)_j-\mu_j(A(\tau_j,Y))\bigr)_{j=1}^s
+     \in U.
+\end{equation}
+The same holds for $\nu$. In particular $W$ satisfies \eqref{eq:second}.
+\end{lemma}
+
+\begin{proof}
+Distinctness gives the dimension. For $0\Le k<s-\ell$, combine
+the equations in \eqref{eq:vandermonde} starting at $k$ with the
+successive coefficients of $\Delta$. The left side becomes
+$\sum_j\tau_j^k\Delta(\tau_j)(H_\mu z)_j$. By \eqref{eq:moments}
+and \eqref{eq:denominator} the right side is
+\begin{equation*}
+  [T^{-1}]\frac{T^k\langle u_\mu,A\rangle}{P}
+    =[T^{-1}]\frac{T^k\langle I_\mu,A\rangle}{Z}
+    =\sum_{j=1}^s\tau_j^k\mu_j(A(\tau_j,Y)).
+\end{equation*}
+Indeed, $P I_\mu-Zu_\mu$ has degree below $s$ entrywise. Thus
+$I_\mu/Z-u_\mu/P$ starts at exponent at most $-m-1$, whereas
+$\deg_T(T^k A)<n+7r<m$. This gives the first equality even when
+$Z$ and $P$ share a root. The second follows by partial fractions.
+The calculation with $\nu$ is identical.
+
+If $z\in W$, take $\Delta=1$ and $A=D(z;P)$, so that $U=0$.
+At every simple root on a regular fiber, $A/f_Y$ takes the
+coordinate of the corresponding block by \eqref{eq:component} and
+the degree bound of Lemma~\ref{lem:derivatives}. Hence it is fixed
+by the $p$-th power map. Since trace commutes with $p$-th powers,
+$(H_\nu z)_j=(H_\mu z)_j^p$. The entries of $z$ belong to
+$\mathbb F_p$, giving \eqref{eq:second}.
+\end{proof}
+
+\begin{lemma}\label{lem:false}
+Let $p\Le3n^2$. Each fixed $z\notin W$ satisfying
+\eqref{eq:denominator} passes \eqref{eq:second}
+with probability at most
+\begin{equation*}
+  2q^{2r-s}(1+6pn)^s.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Fix $\Delta,A$ before sampling the additional points and the $b_j$.
+In $L(T)[Y]/(f)$ put $\rho=A/B$, with $B=\Delta f_Y$.
+If $\rho^p=\rho$, its image in each field component belongs to
+$\mathbb F_p$. The value on each branch in \eqref{eq:branch}
+would make $z$ constant on every block. Thus the remainder of
+$A^p-AB^{p-1}$ modulo $f$ is nonzero. Monic division bounds its
+total degree by $3pn$. Exclude the zeros of $\Delta$ and of one
+nonzero coefficient of the remainder in $Y$. There are at most
+$6pn$ excluded points. At each remaining regular fiber the image
+of $\rho-\rho^p$ is nonzero.
+
+Condition on the distinct regular points. Put
+$\lambda_j=\Delta(\tau_j)$ and $\Lambda=\operatorname{diag}(\lambda_j)$.
+By \eqref{eq:transfer} we have
+\begin{equation*}
+  a_\mu=\bigl(\mu_j(A(\tau_j,Y))\bigr)_j,\qquad
+  E_\mu=\Lambda H_\mu z-a_\mu\in U.
+\end{equation*}
+Define $a_\nu,E_\nu$ in the same way. If \eqref{eq:second} holds, then
+$H_\nu z=(H_\mu z)^{[p]}$ since $z$ has entries in $\mathbb F_p$.
+Eliminating these two vectors gives
+\begin{equation*}
+  \Lambda^p a_\nu-\Lambda a_\mu^{[p]}
+  =-\Lambda^p E_\nu+\Lambda E_\mu^{[p]}
+  \in\Lambda^p U+\Lambda U^{[p]}.
+\end{equation*}
+The identity holds even at zeros of $\Delta$.
+This space is independent of the $b_j$ and has dimension at most
+$2\ell$. Here $U^{[p]}$ is an $L$-space since $L$ is perfect.
+At each unexcluded point the entry on the left is
+\begin{equation*}
+  \lambda_j^{p+1}\operatorname{Tr}
+       \bigl(b_j^p(\rho-\rho^p)\bigr).
+\end{equation*}
+The $p$-th power map permutes the finite product
+of fields. The trace pairing is nondegenerate, since it becomes
+the ordinary dot product on splitting the algebra. These entries
+are therefore independent and uniform in $L$.
+
+If $v$ points are excluded, projection onto the remaining coordinates
+bounds the conditional probability by $q^{2\ell-s+v}$. Before
+conditioning, independence gives $\mathbb E q^v\Le(1+6pn)^s$.
+By Lemma~\ref{lem:resultant} the resultant of $f,f_Y$ is nonzero
+of degree at most $n^2$, so the probability of a collision or an
+irregular point is at most
+$(\binom{s}{2}+sn^2)/q<1/2$. Conditioning costs a factor at most
+two. Since $\ell<r$, the result follows.
+\end{proof}
+
+\subsection{Solving the equations}
+\begin{proposition}\label{prop:kernel}
+Let $V$ be the solution space over $\mathbb F_p$ of
+\eqref{eq:first} and, when $p\Le3n^2$, also \eqref{eq:second}.
+Then $W\subseteq V$, and $V=W$ with probability at least $3/4$.
+Given the lifted tree, a basis of $V$ costs
+$\widetilde O((mn+r^\omega)\log q)$ bits in expectation.
+\end{proposition}
+
+\begin{proof}
+Lemmas~\ref{lem:denominator} and~\ref{lem:transfer} give containment.
+For vectors of full rank in Lemma~\ref{lem:denominator}, failure
+of the first test to exclude a vector is invariant under nonzero
+prime field scaling. Sum over the lines in $\mathbb F_p^r$ to bound
+the probability of any such failure by
+\begin{equation*}
+  \frac{p^r-1}{(p-1)q^r}
+    \Le\min\biggl\{\frac1{p-1},\biggl(\frac pq\biggr)^r\biggr\}
+    <\frac18.
+\end{equation*}
+Use the first for $p\Ge11$, the second otherwise. For
+deficient rank, Lemma~\ref{lem:tangent} suffices when $p>3n^2$.
+For $p\Le3n^2$, sum Lemma~\ref{lem:false} over at most $p^r$
+vectors. With $s=6r$ the probability is at most
+\begin{equation*}
+  2\biggl(\frac{p(1+6pn)^6}{q^4}\biggr)^r<\frac18.
+\end{equation*}
+
+Lemma~\ref{lem:projection} supplies the first matrix.
+When the second test is needed, evaluate the coefficients of $f$ at
+all the points and check regularity by univariate gcds. Fewer than
+two batches are needed in expectation. On each fiber compute
+$f_Y^{-1}$ by extended gcd and $b_j^p$ by binary powering, using
+$O(\log(n+2))$ modular products for the latter. For a monic squarefree
+fiber polynomial $a$ and any multiplier $b$, partial fractions give
+\begin{equation*}
+  \operatorname{Tr}(bH)=[Y^{-1}]
+        \frac{(b a'\bmod a)H}{a}.
+\end{equation*}
+Indeed the residues at the roots are the values of $bH$.
+Thus one series division supplies the values on all $n$ monomials.
+Apply this to both multipliers in \eqref{eq:traces}.
+Interpolate and divide to get $u_\mu,u_\nu$, then use
+Lemma~\ref{lem:projection} twice.
+
+To invert \eqref{eq:vandermonde} for a column of moments $c_k$,
+take the polynomial part of $Z\sum_{k=0}^{s-1}c_k T^{-1-k}$.
+Its value at $\tau_j$ divided by $Z'(\tau_j)$ gives the desired
+entry, again by partial fractions. Together with the entrywise
+powers these steps cost $\widetilde O(mn\log q)$ bits.
+
+Expand the equations in the prime field basis. Process the resulting
+$O(r[L:\mathbb F_p])$ rows in blocks of at most $r$. Start with the
+identity as a column basis of the current solutions. Multiply each
+block by that basis, take the kernel of the product, and multiply
+the basis by the resulting kernel basis. If the current dimension is
+$v<r$, pad with $r-v$ zero columns and impose equations setting the
+extra variables to zero. Lemma~\ref{lem:kernel} gives
+$\widetilde O(r^\omega\log p)$ bits per block, proving the claim.
+\end{proof}
+
+\input{algorithms/recombine}
+
+\begin{proposition}\label{prop:combine}
+Given a factored regular fiber of degree $e$ of a monic polynomial
+$f$ of full $Y$-degree $n\Ge1$ over $L$, with $q>(n+2)^{100}$,
+Algorithm~\ref{alg:recombine} finds all monic irreducible factors
+of $f$ over $L$ in expected bit time
+\begin{equation}\label{eq:combine}
+  \widetilde O\bigl((n^2+en+r^\omega)\log q\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply Lemmas~\ref{lem:lift} and~\ref{lem:certificate}. By
+Proposition~\ref{prop:kernel}, independent trials on this same
+tree require at most $4/3$ iterations in expectation. The cost
+follows from \eqref{eq:precision}, including the initial reduction
+of $f$. The term $en$ allows $e>n$.
+\end{proof}

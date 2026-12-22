@@ -1,0 +1,188 @@
+\section{Multiplicities and the ground field}\label{sec:factorization}
+% PP 3_ordinary/5_factorization
+Over $L$ we read one base $p$ digit of every multiplicity at a time.
+Each nonterminal layer takes one polynomial $p$-th root.
+A zero digit for every factor gives a layer with no squarefree
+factorization. We first account for the cost of these roots when
+the power basis is long.
+
+\subsection{Extracting roots}
+Write $L=\mathbb F_p[\xi]$ with $w=[L:\mathbb F_p]$. Compute
+$\eta=\xi^{p^{w-1}}$ once by binary powering, at a cost of
+$\widetilde O((\log q)^2)$ bits. Over the prime field no preparation
+is needed. For an element $u(\xi)$ write
+\begin{equation}\label{eq:root}
+  u(\xi)=\sum_{j=0}^{p-1}\xi^j u_j(\xi^p),\qquad
+  u(\xi)^{1/p}=\sum_{j=0}^{p-1}\eta^j u_j(\xi).
+\end{equation}
+The coefficients of the $u_j$ are obtained by separating exponents
+modulo $p$. Horner evaluation costs $\widetilde O(p\log q)$ bits.
+In a nonconstant polynomial $p$-th power of total degree at most
+$h$ we have $p\Le h$. Only $O((h/p)^2)$ positions can contribute.
+Dividing the exponents by $p$ and taking coefficient roots therefore
+costs $\widetilde O(h^2\log q)$ bits including a scan of the full
+table, after the one preparation.
+
+\subsection{One digit of each multiplicity}
+\begin{proposition}\label{prop:digits}
+A polynomial of degree $h\Ge1$ over $L$ with $q>(3h+2)^{1000}$
+can be factored with all its multiplicities in expected bit time
+$\widetilde O(h^2\log q+h(\log q)^2)$.
+\end{proposition}
+
+\begin{proof}
+Set aside the leading coefficient and denote the normalized input
+by $H$. Compute
+\begin{equation}\label{eq:digits}
+  B=\gcd(H,H_X,H_Y),\qquad R=H/B.
+\end{equation}
+Let $g$ range over the normalized irreducible factors of $H$.
+If $g$ has multiplicity $e_g$ in $H$, its multiplicity
+in $B$ is $e_g-1$ when $p\nmid e_g$ and $e_g$ otherwise. Indeed,
+some partial derivative of $g$ is nonzero and has smaller degree
+than $g$. Differentiating $H$ gives the assertion. Thus $R$ is
+the squarefree product of those $g$ whose lowest base $p$ digit
+is nonzero.
+
+If $R$ is nonconstant, factor it by
+Proposition~\ref{prop:squarefree}. Choose a regular line for $R$
+as in Section~\ref{sec:small}. Use the same coordinates $(T,Y)$ for
+$H,B,R$ and the factors, retaining their scalars. In these coordinates
+$Q=H_Y/B$ is a polynomial, since the directional derivative is a
+linear combination of the original derivatives. For every $g\mid R$,
+\begin{equation*}
+  Q=\frac{R H_Y}{H}\equiv e_g R_Y\pmod g.
+\end{equation*}
+To see this, expand the logarithmic derivative of $H$. Terms with
+$p\mid e_g$ vanish, and after multiplying by $R$ all terms except
+that of the factor under consideration vanish modulo that factor.
+On the line $T=0$ compute
+\begin{equation}\label{eq:line}
+  Q(0,Y)R_Y(0,Y)^{-1}\bmod R(0,Y).
+\end{equation}
+The inverse exists by regularity. Reduce this polynomial modulo
+every $g(0,Y)$ by a remainder tree. All these moduli have positive
+degree. The remainders are constants in $\mathbb F_p$, so the given
+power basis supplies their integer representatives $j_g$ in $[1,p)$.
+
+Return to the normalized factors in the original coordinates.
+Divide $H$ by $\prod_{g\mid R}g^{j_g}$, using the empty product for
+$R=1$. The quotient is a normalized $p$-th power. If it is nonconstant,
+extract its root by \eqref{eq:root} and recurse on the root. Multiply
+the returned multiplicities by $p$ and add the recorded digits at
+equal factors, using zero for absent digits.
+
+At a given degree $h$, the work outside squarefree factorization
+and the one root preparation costs $\widetilde O(h^2\log q)$ bits.
+For the gcds, exact divisions and coordinate changes use
+Lemma~\ref{lem:coordinates}. The powers and balanced products fit
+the bound since $\sum_{g\mid R}j_g\deg g\Le h$. Lists can be sorted
+by degree and then by coefficients with only logarithmic overhead.
+The degree decreases at least by a factor of two with each root.
+Summing the costs and applying Proposition~\ref{prop:squarefree}
+proves the claim.
+\end{proof}
+
+\subsection{Descent}
+\input{algorithms/factor}
+\begin{proof}[Proof of Theorem~\ref{thm:factor}]
+Apply Lemma~\ref{lem:field} with $h=d$. This gives
+$\log q=\widetilde O(M)$. Use Proposition~\ref{prop:digits} over
+$L$, as in Algorithm~\ref{alg:factor}. When $L=K$ the answer is
+already in the required representation.
+
+Otherwise the degrees and element lengths of both fields are
+polylogarithmic in $d+2$. Apply coefficient $|K|$-th powers to
+the normalized factors over $L$ and match the images by sorting.
+Multiplicity is constant on each orbit. Its product is a normalized
+irreducible factor over $K$, since any proper factor over $K$
+would give a nonempty proper invariant subset of the orbit. Unique
+factorization shows that these are all the required factors.
+
+Compute the products by balanced trees and use the inverse inclusion
+on their coefficients. The sum of the factor degrees is at most $d$,
+so all field conversions, orbit computations and products together
+cost $\widetilde O(d^2)$ bits in this case. Restore the original
+leading coefficient. The expected cost is
+\begin{equation*}
+  \widetilde O\bigl(d^2M+dM^2\bigr)
+    =\widetilde O\bigl(dM\max\{d,M\}\bigr),
+\end{equation*}
+as required in \eqref{eq:main}. All trials either certify the
+required result or retry, and the finite expected cost implies
+almost sure termination.
+\end{proof}
+
+\subsection{The contribution of univariate factorization}
+% PP 3_ordinary/6_tightness
+When the field is large enough, all the univariate factorizations
+can take place in the given field. Let $U_K(v)$ be a nondecreasing
+bound on the worst-case expected bit cost of a Las Vegas algorithm
+for complete univariate factorization over $K$ up to degree $v$.
+
+\begin{corollary}\label{cor:univariate}
+The expected bit cost of bivariate factorization can be bounded by
+\begin{equation}\label{eq:reduction}
+  \widetilde O\bigl(d^2M+U_K(3d)\bigr).
+\end{equation}
+Conversely, univariate factorization through degree $d$ reduces to
+one bivariate factorization through degree $d$ and
+$\widetilde O(d^2M)$ additional bit operations.
+\end{corollary}
+
+\begin{proof}
+If $|K|\Le(3d+2)^{1000}$ or $|K|<(3d)^{4\lceil d^{1/6}\rceil}$,
+then $M=O(d^{1/6}\log(d+2))$ and Theorem~\ref{thm:factor} suffices.
+Otherwise $L=K$ and \eqref{eq:cutoff} always gives $e=1$.
+Use the prescribed univariate algorithm for each fiber of degree
+at most $3d$. All the work on the fiber outside this call costs
+$\widetilde O(h^2 M)$ bits at degree $h$ by the linear case of
+Lemma~\ref{lem:fiber}. The remaining steps in
+Proposition~\ref{prop:squarefree} fit the same expected bound.
+At each of $O(\log(d+2))$ successive degrees the expected number
+of attempts is bounded.
+
+The only other quadratic dependence on $M$ is the preparation in
+\eqref{eq:root}. In a proper extension, wait until the first
+nonconstant $p$-th power needs a root. Then $p\Le d$. Factor
+$Z^p-\xi$ by the same univariate algorithm. Its unique distinct
+factor is $Z-\eta$, which supplies $\eta$ once for all layers.
+Including this preparation, the expected number of univariate
+calls is $O(\log(d+2))$, each of degree at most $3d$. This proves
+\eqref{eq:reduction}.
+
+For the converse, fill the bivariate table of a univariate input
+with zeros in all positions involving $Y$. Degrees in $Y$ add,
+so all factors are univariate. Reading the answers fits the same
+table bound since the factor degrees sum to at most $d$.
+\end{proof}
+
+For comparison, use the same multiplicity and descent steps and
+apply \citet[Proposition~8]{Lecerf} on each squarefree layer.
+The regular line construction in Section~\ref{sec:small} makes
+the polynomial monic and separable in $Y$. Handle a univariate
+layer directly. For positive partial degrees at most $h$, the
+reduction over $L$ uses $\widetilde O([L:\mathbb F_p]h^3)$ prime
+field operations per trial and one univariate factorization of
+degree at most $h$. Sample from all of $L$, rejecting collisions within each required
+subset. There are $O(h^2)$ sampled elements. The size of $L$ bounds
+both the expected number of draws per element and the expected
+number of trials by constants. Including sampling,
+\eqref{eq:univariate} and the cost of roots gives an expected bit
+bound of $\widetilde O(d^3M+dM^2)$. In this comparison the bivariate
+term drops from $d^3M$ to $d^2M$, while the same univariate
+subroutine suffices.
+
+For $K=\mathbb F_{p^k}$ substitute \eqref{eq:univariate} into
+\eqref{eq:reduction}. Since $d^{1/2+o(1)}=O(d)$, the resulting
+bound is
+\begin{equation*}
+  \widetilde O\bigl(dM(d+k^{o(1)}+\log p)\bigr).
+\end{equation*}
+In fixed characteristic, if $k\Le(d+2)^c$ for a fixed $c$, the
+term $k^{o(1)}$ is $O(d)$. The bound thus matches the dense table
+up to logarithmic factors. For example, $k=d^2$ gives
+$\widetilde O(d^4)$ bit operations on a table of $\Theta(d^4)$ bits.
+For arbitrary $k$ in fixed characteristic the bound is
+$(d^2M)^{1+o(1)}$. The general lower bound of
+Proposition~\ref{prop:reading} remains $\Omega(d^2M)$.

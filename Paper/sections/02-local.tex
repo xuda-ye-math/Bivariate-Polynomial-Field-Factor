@@ -1,0 +1,331 @@
+\section{Local factors and exact certification}\label{sec:local}
+% PP 1_arithmetic/2_costs, 1_arithmetic/3_fields
+We work over $L=\mathbb F_q$ in a power basis over $\mathbb F_p$.
+The polynomial to be recombined will be monic in $Y$. Its coefficients
+are polynomials in $T$. This makes reduction modulo a power of an
+irreducible polynomial in $L[T]$ play the role of reduction modulo
+a prime power in \citet[Section~2]{YZ}.
+
+\subsection{Arithmetic and field representations}
+In the bivariate algorithm all table lengths and extension degrees
+are polynomially bounded in $d+M$. Their logarithms are therefore
+covered by the convention in Section~\ref{sec:introduction}.
+Over $L$, polynomial multiplication, monic division, extended gcd,
+multipoint evaluation and interpolation at distinct points take
+$\widetilde O(v\log q)$ bit operations for total length $v$.
+The same bound applies to a rectangle of $v$ coefficients for bivariate
+multiplication. A power basis of degree $e$ over $L$ introduces a
+factor $e$. These bounds allow a fixed number of field extensions,
+with $e$ the product of their degrees.
+
+Indeed, pack the polynomial axes and the field basis axes in mixed
+radices exceeding the sums of the corresponding degrees. For products
+of arrays fitting the same rectangle the padded size increases by a
+constant factor. Each integer digit needs
+$O(\log p+\log(ev[L:\mathbb F_p]+2))$ bits to hold the sum of the
+products contributing to it. Fast integer multiplication
+\citep{HarveyHoeven}, followed by reduction of the digits and then
+of the field axes, gives the claim. Reduce lower coefficients before
+performing any higher monic division, and keep them reduced during
+each operation of that division.
+For these reductions, reverse the monic divisor and double the
+precision of the reciprocal by $u\mapsto u(2-au)$ for a series $a$.
+Induction on the number of axes extends the division bound
+to monic quotient rings.
+
+Use fast integer division and extended gcd over the prime field
+\citep[Chapters~1 and~2]{BrentZimmermann}, and the fast polynomial
+Euclidean algorithm over fields \citep[Chapter~11]{MCA}.
+Balanced product and remainder trees have logarithmic depth and
+linear total degree on each level. These give the evaluation bound,
+and interpolation follows by combining residues with the Chinese
+remainder theorem. A uniform element of a field in a power basis is
+sampled one prime field coordinate at a time by binary rejection,
+with fewer than two trials in expectation per coordinate.
+
+We use a fixed rational exponent
+\begin{equation}\label{eq:omega}
+  \frac94<\omega<\frac73.
+\end{equation}
+We use only the upper bound on the asymptotic rank over $\mathbb Q$.
+
+\begin{lemma}\label{lem:kernel}
+Over $\mathbb F_p$ one can multiply two $r$ by $r$ matrices, or find
+a basis for the kernel of a matrix with $r$ columns and $O(r)$ rows,
+in $\widetilde O(r^\omega\log p)$ bit operations, uniformly in $p$.
+\end{lemma}
+
+\begin{proof}
+By \citet[Corollary~1.2]{OpenAIExact}, the $j$-th root of the
+rank over $\mathbb Q$ of multiplication at side $2^j$ tends to
+$2^{9/4}$. Indeed the corresponding tensor is the $j$-th tensor
+power of the one at side two. Fix a side $b=2^j$ with a rational
+bilinear formula using $R<b^\omega$ products. One can find such
+a formula by enumerating finite descriptions and checking the
+coefficients of every input pair. The search cost is independent
+of $r,p$.
+
+Lift entries to $[0,p)$ and pad with zeros to the least power
+$b^k\Ge r$. Multiply each of the two input maps and the output
+map of the formula by a common positive denominator $D$. One
+level of block multiplication now gives $D^3$ times the product.
+Recursion over the integers gives $D^{3k}$ times the product.
+Divide each entry exactly before reducing modulo $p$. This works
+also when $p\mid D$.
+
+Each fixed linear map increases the maximum entry length by at
+most a constant. There is only one scalar multiplication on each
+path through the recursion, at a leaf. Thus all integers have
+$O(\log p+k)$ bits. At depth $i$ the linear maps use
+$O(R^i b^{2(k-i)})$ integer operations. Summing over the levels,
+including the $R^k$ leaf products, gives the required bit bound
+since $\max\{2,\log_b R\}<\omega$.
+
+For the kernel, recursively find a nonsingular submatrix of order
+equal to the rank and its inverse. A single column requires one scan.
+Split the columns into halves and recurse on the first half. Move
+its selected rows and columns first. Write $A$ for the selected
+square matrix, $B$ for the rest of its rows in the second half,
+and $C,D$ for the remaining rows in the selected columns and the
+second half, respectively. The omitted first-half columns already
+belong to the span of the selected ones. Recurse on $D-CA^{-1}B$.
+The union of the two selections gives the required minor of the
+original matrix by block elimination. The same two block triangular
+operations and the two returned inverses give its inverse. Empty
+selections require no inversion.
+
+At a node with $v$ columns and $u$ rows, blocking the rows in groups
+of $v$ bounds the work outside the recursion by
+$\widetilde O((1+u/v)v^\omega\log p)$. At depth $j$ there are at most
+$2^j$ nodes, $u=O(r)$ and $v=O(r/2^j)$. The sum fits the bound since
+$\omega>2$. Finally solve for the selected variables on the selected
+rows with the remaining variables free, using one matrix product.
+\end{proof}
+
+In a degree $a$ extension of a field of size $Q$, at least half the
+elements have degree $a$. For $a\Ge2$ the union of proper subfields
+containing the base field has size at most
+$\sum_{j=1}^{\lfloor a/2\rfloor}Q^j\Le Q^a/2$.
+Counting orbits, a uniform monic polynomial of degree $a$ is
+irreducible with probability at least $1/(2a)$. To test it, require
+that it divide $X^{Q^a}-X$ and have gcd one with $X^{Q^{a/l}}-X$
+for each prime divisor $l$ of $a$. The criterion follows from the
+degrees of the distinct roots of $X^{Q^a}-X$. Trial division of $a$
+and at most $a$ successive $Q$-th powers in the quotient suffice.
+
+\begin{lemma}\label{lem:field}
+Given $K$ and $h\Ge1$, we can take an extension $L/K$ with
+\begin{equation*}
+  q=|L|>(3h+2)^{1000},\qquad \gcd([L:K],h)=1.
+\end{equation*}
+Use $L=K$ whenever possible. Otherwise the extension degree, the
+absolute degree of $L$ and the expected bit cost of constructing
+a power basis over $\mathbb F_p$ and both coordinate maps on $K$
+are bounded by fixed powers of $\log(h+2)$.
+\end{lemma}
+
+\begin{proof}
+The initial size comparison costs $\widetilde O(M+\log(h+2))$
+bit operations. If an extension is needed, $M=O(\log(h+2))$.
+Find a prime $l$ not dividing $h$ by trial division. To see that
+a short search suffices, if all primes up to $2v$ divide $h$, then
+\begin{equation*}
+  4^v/(2v+1)\Le\binom{2v}{v}\Le h^{\log(2v)}.
+\end{equation*}
+Indeed, the valuation of the binomial coefficient at a prime $l$
+is at most $\lfloor\log_l(2v)\rfloor$ by the factorial formula.
+The inequalities fail for $v$ a sufficiently large multiple of
+$\log^2(h+2)$. Take as extension degree the least power of $l$
+that gives the required cardinality.
+
+Sample a defining polynomial by the preceding test. Draw a uniform
+element of the extension until its successive powers starting at one
+span the field over $\mathbb F_p$. The full degree count gives at
+most two trials in expectation. Express the next power in this basis.
+Gaussian elimination gives the defining polynomial, both basis
+changes and a left inverse for the inclusion of $K$. The dimensions
+and all entry lengths are polylogarithmic in $h+2$.
+\end{proof}
+
+For a field of degree $w$ over $\mathbb F_p$ in one power basis
+we use \citet[Section~4 and Corollary~5.1]{HLFactor}. With the
+factor degree limit equal to the input degree $v\Ge1$, the expected
+bit cost of complete univariate factorization is
+\begin{equation}\label{eq:univariate}
+  \bigl(v^{1/2+o(1)}+w^{o(1)}+\log p\bigr)
+       \widetilde O(vw\log p).
+\end{equation}
+This includes multiplicities. We bound the subpolynomial factors
+by constants at bounded arguments and keep them separate from
+logarithmic factors.
+
+\subsection{Coordinates and resultants}
+% PP 1_arithmetic/4_lifting
+We use the following elementary zero bound also for polynomials
+over an extension of $L$. A nonzero polynomial of total degree $u$
+vanishes at independent uniform elements of $L$ with probability
+at most $u/q$. If its degree in the last variable is $v$, the leading
+coefficient vanishes with probability at most $(u-v)/q$ by induction.
+Otherwise the last variable contributes at most $v/q$.
+
+\begin{lemma}\label{lem:resultant}
+Let $A,B\in L[T,Y]$ have total degrees $u,v$, respectively.
+Their resultant in $Y$ has $T$-degree at most $uv$.
+If $A$ is monic in $Y$ and both polynomials have a common monic
+divisor of positive $Y$-degree modulo a nonconstant $P\in L[T]$,
+then $P$ divides the resultant.
+\end{lemma}
+
+\begin{proof}
+Write $a,b$ for the respective $Y$-degrees. In the Sylvester
+determinant every term takes $b$ coefficients of $A$ and $a$ of $B$.
+Their $Y$-indices sum to $ab$, by subtracting the row shifts from
+the sum of the column indices. The $T$-degree is thus at most
+$bu+av-ab\Le uv$. The resultant belongs to the ideal generated by
+$A,B$. Modulo $P$ it is divisible by their common monic divisor,
+so it vanishes since it is constant in $Y$. Compare the
+single-modulus case of \citet[Lemma~2.5]{YZ}.
+\end{proof}
+
+\begin{lemma}\label{lem:coordinates}
+On inputs of total degree at most $n$, invertible affine changes of
+coordinates, substitutions $X=T+G(Y)$ with $\deg G\Le3$, and
+division with remainder by a monic polynomial of full $Y$-degree
+cost $\widetilde O(n^2\log q)$ bits. If $q>(n+2)^6$, bivariate gcd
+and exact division have the same expected bound.
+\end{lemma}
+
+\begin{proof}
+Full $Y$-degree means that the $Y$-degree equals the total degree.
+For the substitution split the coefficient list in $X$ at a middle
+power $X^j$. Transform both halves recursively, multiplying the
+upper part by $(T+G(Y))^j$. At a node of width $v$ the rectangle has
+side lengths $O(v)$ and $O(n+v)$. At each depth the widths sum to
+$O(n)$. Compute the powers by squaring. The same argument
+applies to the inverse, and affine maps are compositions of a bounded
+number of such shears, scalings, translations and swaps.
+In monic division, cancelling a leading term in $Y$ does not raise
+total degree. Thus reverse division over $L[T]/(T^{n+1})$ recovers
+the quotient and remainder exactly.
+
+For gcd and exact division handle zero and constant arguments
+directly. Choose a uniform direction in $L^2$ for the $Y$-axis and
+complete it to a basis. Require both $Y$-degrees to be full and
+scale to monic polynomials. The two leading forms exclude at most
+a fraction $2n/q$ of directions. This already gives exact division
+after restoring scalars and coordinates.
+
+For gcd, take $n+1$ independent uniform values of $T$. Require
+distinct values and monic univariate gcds of the same degree.
+Interpolate their coefficients, require full $Y$-degree and check
+divisibility into both polynomials. Restart on any failure.
+The true monic gcd divides each fiber gcd after specialization and
+keeps its degree. The candidate thus has at least the required degree
+and, on acceptance, divides the true gcd. Conversely, outside the
+zeros of the nonzero resultant of the two coprime cofactors every
+fiber gcd is correct. By Lemma~\ref{lem:resultant} the probability
+of a collision or exceptional value is at most
+$(\binom{n+1}{2}+(n+1)n^2)/q$. The expected number of trials is
+bounded. Evaluation, univariate gcds, interpolation and the checks
+fit the stated cost. Undo the coordinate change and normalize.
+\end{proof}
+
+We will also use that the normalized absolutely irreducible factors of
+an irreducible polynomial over $L$ form one orbit under coefficient
+$q$-th powers. Indeed, each orbit product is defined over $L$, so it
+equals the normalized input and occurs with multiplicity one. Thus
+a squarefree polynomial stays squarefree over the algebraic closure.
+The argument holds in any number of variables.
+
+\subsection{Lifting and blocks}
+Let $f\in L[T,Y]$ be monic in $Y$ with $\deg_Y f=\deg f=n\Ge1$.
+Every factor has full $Y$-degree by additivity, and can be made monic
+by scaling. Take a monic irreducible $\pi\in L[T]$ of degree $e$ and
+put $E=L[T]/(\pi)$. A fiber at $\pi$ is regular if $f\bmod\pi$ is
+squarefree. For such a fiber write
+\begin{equation*}
+  f\bmod\pi=\prod_{i=1}^r F_i(\pi),\qquad m_i=\deg_Y F_i(\pi),
+\end{equation*}
+with distinct monic irreducible factors in $E[Y]$.
+A block $C$ consists of the indices belonging to a single monic
+irreducible factor $g$ of $f$ over $L$. Regularity implies that
+$f$ is squarefree and that each index belongs to exactly one block.
+
+Take $P=\pi^a$ for $a\Ge1$ and write $m=\deg P=ae$.
+Representatives modulo a monic polynomial have degree smaller than
+its degree in the division variable. As in \citet[Lemma~2.4]{YZ},
+denote the monic lifts by $F_i(P)$. Thus
+\begin{equation}\label{eq:lift}
+  f\equiv\prod_{i=1}^r F_i(P)\pmod P,\qquad
+  F_i(P)\equiv F_i(\pi)\pmod\pi,\qquad \deg_Y F_i(P)=m_i.
+\end{equation}
+
+\begin{lemma}\label{lem:lift}
+The lifts in \eqref{eq:lift} are unique and compatible under reduction.
+Given $f\bmod P$ and the factored fiber, all lifts and the products
+in a balanced tree on them cost $\widetilde O(mn\log q)$ bits.
+For the block $C$ of $g$ one has
+\begin{equation}\label{eq:block}
+  g\equiv\prod_{i\in C}F_i(P)\pmod P.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At one node lift a factorization $A=UV\bmod\pi^j$ into two coprime
+monic factors modulo $\pi$. Keep $I=V^{-1}\bmod U$ at the current
+precision. At precision $\pi^{\min(2j,a)}$ set
+\begin{equation*}
+  R=A-UV,\qquad U_1=IR\bmod U,\qquad V_1=(R-VU_1)/U.
+\end{equation*}
+Since $\pi^j$ divides $R$, the available inverse suffices and the
+last division is exact. Both corrections are divisible by $\pi^j$
+and have degrees below their respective factors. Their product
+vanishes at the new precision. Conversely the equation
+$VU_1+UV_1=R$ determines the corrections uniquely by reduction
+modulo $U$. After updating the factors, replace $I$ by $I(2-VI)$
+modulo the new $U$. The inverse error squares.
+
+Start the inverses by extended gcd over $E$. Descend the tree,
+splitting the leaves in halves by count. The degrees at each depth
+sum to at most $n$ and the precision doubles, giving the cost by monic
+division over the coefficient ring. Uniqueness gives compatibility
+and \eqref{eq:block} by lifting the factorization into $g$ and $f/g$.
+The initial reduction of a dense $f$ costs
+$\widetilde O(n(n+m)\log q)$ bits.
+\end{proof}
+
+\subsection{Exact certification}
+% PP 3_ordinary/4_squarefree
+Let $W\subseteq\mathbb F_p^r$ be the span of the block indicators,
+equivalently the vectors constant on each block. Suppose we have
+rows spanning $V$ with $W\subseteq V\subseteq\mathbb F_p^r$.
+Group indices by equality of the corresponding columns of these rows.
+For each group $C$ take the representative
+\begin{equation*}
+  g_C=\prod_{i\in C}F_i(P)\bmod P.
+\end{equation*}
+The following version of the test in \citet[Lemma~2.6]{YZ} only
+requires checking degrees after the modular products.
+
+\begin{lemma}\label{lem:certificate}
+Suppose $m>n$. Accept if $\deg g_C=\deg_Y g_C$ for every group.
+The test accepts precisely when $V=W$, in which case the $g_C$ are
+all the monic irreducible factors of $f$. Given the lifts and a basis
+of $V$, the test costs $\widetilde O(mn\log q)$ bits even on rejection.
+\end{lemma}
+
+\begin{proof}
+Block indicators separate different blocks, so each group is contained
+in a block. In the block of $g$ the product of its group polynomials
+agrees with $g$ modulo $P$ by \eqref{eq:block}. On acceptance the
+product has total degree $\deg_Y g\Le n<m$. Thus equality holds in
+$L[T,Y]$. Since every group has positive degree, irreducibility of
+$g$ forces a single group. All rows are then constant on the blocks.
+Conversely, if $V=W$, the groups are the blocks and \eqref{eq:block}
+recovers each $g$ exactly.
+
+Sort columns of length at most $r$ and form the modular products
+by balanced trees. At each depth the sum of the $Y$-degrees is at
+most $n$. Since $r\Le n<m$, the stated bound includes sorting and
+reading all the representatives.
+\end{proof}

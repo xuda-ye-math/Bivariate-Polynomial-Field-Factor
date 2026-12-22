@@ -1,0 +1,21 @@
+\begin{algorithm}[!htbp]
+\caption{Factorization over the given field}\label{alg:factor}
+\Fn{\FFactor{$F$}}{
+  $c\gets\operatorname{lc}(F)$, \quad $d\gets\deg F$\;
+  \lIf{$d=0$}{\KwRet $c$ and an empty list}
+  Choose $L$ by Lemma~\ref{lem:field} with $h=d$\;
+  $H\gets F/c$ over $L$, \quad $v\gets1$\;
+  Start with an empty list of factors and multiplicities\;
+  \While{$H\ne1$}{
+    Compute $B,R$ by \eqref{eq:digits}\;
+    \If{$R\ne1$}{
+      Factor $R$ by \FSquarefree and read each digit $j_g$ from \eqref{eq:line}\;
+      Add $v j_g$ to the multiplicity of each $g\mid R$, starting at zero\;
+      $H\gets H/\prod_{g\mid R}g^{j_g}$\;
+    }
+    \lIf{$H\ne1$}{$H\gets H^{1/p}$ by \eqref{eq:root}, \quad $v\gets pv$}
+  }
+  Form the orbit products under coefficient $|K|$-th powers if $L\ne K$\;
+  \KwRet $c$ and the normalized factors over $K$ with their multiplicities\;
+}
+\end{algorithm}

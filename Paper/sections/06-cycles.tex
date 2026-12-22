@@ -1,0 +1,144 @@
+\section{Short cycles on a fiber}\label{sec:cycles}
+% PP 2_geometry/3_cycles
+Fix a good choice in Section~\ref{sec:shear}. Let $g$ be one
+irreducible factor of $f$ over $L$ and write its monic geometric
+factors as $g_i$, with $i$ taken modulo their number $t$.
+Order them so that the $q$-power map on coefficients takes $g_i$
+to $g_{i+1}$. For $E=\mathbb F_{q^e}$ and $\alpha\in E$, let
+$N_k(\alpha)$ be the number of monic irreducible factors of degree
+$k$ of $g(\alpha,Y)$ over $E$. Set $N_k(\alpha)=0$ if the whole
+fiber $f(\alpha,Y)$ is not squarefree.
+
+A degree $k$ factor contributes $k$ choices of a starting root of
+its cycle. Counting ordered $k$-tuples suffices, so the genus bound
+need only depend on the degree of this smaller cover.
+
+\subsection{Curves of ordered roots}
+\begin{lemma}\label{lem:tuples}
+Over $\overline L$ restrict $T$ to the open set of regular fibers
+of $f$. For indices $i_0,\ldots,i_{k-1}$ impose
+\begin{equation}\label{eq:tuple}
+  g_{i_j}(T,y_j)=0\quad(0\Le j<k),\qquad y_j\ne y_l\quad(j\ne l).
+\end{equation}
+If nonempty, it is a smooth irreducible curve. Its smooth
+projective model has genus at most $(3h)^{2k}/2$.
+\end{lemma}
+
+\begin{proof}
+The set is empty precisely when some index occurs more often than
+the degree in $Y$ of its factor. Before imposing the inequalities,
+the coordinate algebra is free over the base by monic division in
+the separate $y_j$. It injects into its generic fiber. This injection
+persists after inverting the differences $y_j-y_l$. Over the
+splitting field the generic algebra is a product indexed by allowed
+tuples. The full product of symmetric groups acts transitively on
+them, since within each root set any ordered selection can be sent
+to any other of the same length. The generic algebra is thus a
+field. The coordinate algebra is a domain, and the nonzero partial
+derivatives in the $y_j$ give smoothness.
+
+Take a constant linear combination of the $y_j$ separating all
+tuples in the generic fiber. Each pair excludes at most a proper
+linear subspace over the infinite field $\overline L$. The
+combination generates the function field over $\overline L(T)$,
+since the number of its conjugates equals the number $a$ of tuples.
+In particular $a\Le(3h)^k$.
+
+Every root is integral over $\overline L[T]$, and every root divided
+by $T$ is integral over $\overline L[1/T]$. For the latter assertion
+replace $Y$ by $TY$ in its monic equation and divide by $T$ raised
+to the degree of that equation, using full $Y$-degree.
+The same two assertions hold for the linear combination and its
+conjugates. In its monic minimal polynomial the coefficient of
+degree $a-j$ therefore belongs to $\overline L[T]$ and, after
+division by $T^j$, to $\overline L[1/T]$, by integral closedness.
+Its degree in $T$ is at most $j$. The resulting plane model has
+degree $a$. Its arithmetic genus is $(a-1)(a-2)/2$ and normalization
+cannot increase the genus \citep[Tags 0BYD and 0CE5]{Stacks}.
+This gives the claim.
+\end{proof}
+
+\subsection{Counting a prescribed cycle}
+\begin{lemma}\label{lem:twist}
+Suppose $t\mid ek$. For fixed $i$, there are at most
+$q^e+1+(3h)^{2k}q^{e/2}$ choices of a regular $\alpha\in E$
+and an ordered tuple of distinct roots satisfying
+\begin{equation}\label{eq:cycle}
+  g_{i+ej}(\alpha,y_j)=0,\qquad y_j^{q^e}=y_{j+1}
+  \qquad(j\bmod k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All the indicated polynomials have coefficients in
+$E'=\mathbb F_{q^{ek}}$ by the divisibility hypothesis. For an
+$E$-basis $a_0,\ldots,a_{k-1}$ of $E'$ make the linear change
+\begin{equation*}
+  y_j=\sum_{l=0}^{k-1}a_l^{q^{ej}}v_l,\qquad 0\Le j<k.
+\end{equation*}
+It is invertible over $E'$. For a power basis this is a Vandermonde
+matrix on the distinct conjugates of a generator, and a basis
+change acts by an invertible column operation.
+
+Make this substitution in \eqref{eq:tuple} with $i_j=i+ej$.
+Coefficient Frobenius over $E$ takes each equation to the next.
+Expand the first polynomial as $\sum_l a_l B_l(T,v)$ with the
+$B_l$ over $E$. The same invertible matrix shows that the equations
+over $\overline L$ are equivalent to $B_l=0$ for all $l$.
+The product of the squared differences of the $y_j$ is invariant
+under the cyclic permutation, so its nonvanishing is defined over
+$E$. The regularity condition is already defined over $L$.
+
+The resulting open curve over $E$ has precisely the desired
+$E$-points. Indeed $v_l\in E$ implies the cycle condition.
+Conversely, raising the equations for the $y_j$ to the $q^e$-th
+power and undoing the row permutation gives the same linear system
+for $(v_l^{q^e})_l$ and $(v_l)_l$, so these vectors coincide.
+If nonempty over $\overline L$, this curve is smooth and
+geometrically irreducible by Lemma~\ref{lem:tuples}. It embeds in
+its smooth projective model since $E$ is perfect and normalization
+preserves the smooth open set \citep[Tags 0BY1 and 0BY3]{Stacks}.
+Apply the Hasse--Weil bound \citep[Corollary~5.7]{Griffon} and the
+genus estimate of Lemma~\ref{lem:tuples}. The empty case contributes
+zero.
+\end{proof}
+
+\begin{proposition}\label{prop:cycles}
+For uniform $\alpha\in E$ we have $N_k(\alpha)=0$ if $t\nmid ek$.
+Otherwise
+\begin{equation}\label{eq:cyclebound}
+  \mathbb E N_k(\alpha)
+    \Le\frac{t}{k}\bigl(1+q^{-e}+(3h)^{2k}q^{-e/2}\bigr).
+\end{equation}
+For uniform $\alpha$ of degree $e$ over $L$ and $b\Ge1$ with
+$(3h)^{2b}\Le q^{e/2}$, we have
+\begin{equation}\label{eq:short}
+  \mathbb E\sum_{k=1}^b N_k(\alpha)
+     \Le 6\gcd(t,e)(1+\log b).
+\end{equation}
+The probability of an irregular fiber in the latter sampling
+is at most $2(3h)^2/q^e$.
+\end{proposition}
+
+\begin{proof}
+On a regular fiber the geometric factors have disjoint root sets.
+A cycle starting on $g_i$ moves to $g_{i+e}$ under the $q^e$-th
+power, so it closes after $k$ steps only if $t\mid ek$.
+Each degree $k$ factor gives exactly $k$ tuples in \eqref{eq:cycle}
+when summed over starting indices, one per starting root.
+Sum Lemma~\ref{lem:twist} over $i$ and divide by $kq^e$.
+
+For $k\Le b$ the parenthesis in \eqref{eq:cyclebound} is at most
+three. Only multiples of $t/\gcd(t,e)$ contribute. Summing the
+harmonic series gives at most $3\gcd(t,e)(1+\log b)$.
+At least half of $E$ has full degree, so restricting to these
+elements costs at most a factor two in either expectation.
+Apply the same conditioning to the zero bound for the nonzero
+resultant of $f,f_Y$ in Lemma~\ref{lem:resultant}.
+\end{proof}
+
+A uniform monic irreducible $\pi\in L[T]$ of degree $e$ has exactly
+$e$ conjugate roots. The counts and regularity are constant on this
+orbit. Thus we can use \eqref{eq:short} with $\alpha=T\bmod\pi$ and
+the field $L[T]/(\pi)$, without computing an embedding in a fixed
+copy of $E$.

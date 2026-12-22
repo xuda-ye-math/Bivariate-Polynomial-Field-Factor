@@ -1,0 +1,218 @@
+\section{Removing small factors}\label{sec:small}
+% PP 3_ordinary/1_closed_points
+Let $H$ be squarefree of degree $h\Ge1$ over $L$ and suppose
+$q>(3h+2)^{1000}$. Choose the coordinates and cubic as in
+Section~\ref{sec:shear}, rejecting the explicit degree failures.
+The transformed $f$ has total and $Y$-degree $3h$. Put
+\begin{equation}\label{eq:cutoff}
+  b=\lceil h^{1/6}\rceil,\qquad
+  e=
+  \begin{cases}
+    1 &\text{if } q\Ge(3h)^{4b},\\
+    \text{a uniform integer in }[b,2b) &\text{otherwise}.
+  \end{cases}
+\end{equation}
+Independently of the coordinates, draw a uniform monic irreducible
+$\pi\in L[T]$ of degree $e$ and put $\alpha=T\bmod\pi$.
+Reject the trial if $f(\alpha,Y)$ is not squarefree. Otherwise
+factor this polynomial over $E=L[T]/(\pi)$.
+Call a monic irreducible factor of $f$ over $L$ small if its total
+degree is at most $b$. We measure smallness after the change of
+coordinates.
+
+\subsection{Factoring the fiber}
+\begin{lemma}\label{lem:fiber}
+The trial through the factorization of the fiber takes expected bit time
+\begin{equation}\label{eq:fiber}
+  \widetilde O\bigl(h^2\log q+h(\log q)^2\bigr).
+\end{equation}
+The same bound holds for factoring a regular
+linear fiber of degree at most $3h$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:coordinates} for the substitution.
+For $e=1$ choose a uniform element of $L$ and use the given basis.
+Regularity is a gcd test. In \eqref{eq:univariate} we have
+$w=[L:\mathbb F_p]\Le\log q$ and $v\Le3h$, giving \eqref{eq:fiber}.
+
+If $e>1$, then $\log q=O(b\log(h+2))$. Test independent monic
+candidates by the criterion in Section~\ref{sec:local}. The expected
+number of candidates is at most $2e$, with at most $e$ successive
+$q$-th powers and $O(e)$ gcds at length $e$ for each candidate.
+This costs $\widetilde O(e^3(\log q)^2)$ bits. Reduce the coefficients
+of $f$ modulo $\pi$ and test regularity in $\widetilde O(h^2\log q)$
+bits.
+
+Here $w=[E:\mathbb F_p]=O(b^2\log(h+2))$. Find a single prime field
+basis by taking powers of a random element and testing independence
+as in Lemma~\ref{lem:field}. The elimination and the conversion of
+$O(h)$ input and output elements cost
+$\widetilde O((w^3+hw^2)\log p)$ expected bits. By
+\eqref{eq:univariate} the factorization itself costs at most
+\begin{equation*}
+  \bigl(h^{1/2+o(1)}+w^{o(1)}+\log p\bigr)
+     \widetilde O(he\log q)
+     \ \subseteq\ \widetilde O(h^2\log q).
+\end{equation*}
+All other terms fit this bound since $e<2b$ and $b=O(h^{1/6})$.
+The comparison in \eqref{eq:cutoff} uses integers of
+$O(b\log(h+2)+\log q)$ bits.
+\end{proof}
+
+\subsection{Relations of low total degree}
+\begin{lemma}\label{lem:small}
+Given the factorization of any regular fiber chosen as in
+\eqref{eq:cutoff}, one can recover all small factors and their
+blocks in expected $\widetilde O(h^2\log q)$ bit operations.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:lift} at the shorter precision
+\begin{equation*}
+  P=\pi^{1+\lfloor b^2/e\rfloor},\qquad b^2<\deg P\Le b^2+e.
+\end{equation*}
+For each $F_i(P)$ look for a nonzero $R\in L[T,Y]$ of least total
+degree at most $b$ such that
+\begin{equation}\label{eq:relation}
+  R\equiv0\pmod{(P,F_i(P))}.
+\end{equation}
+If the index belongs to a small factor $g$, then $g$ supplies such a
+relation by \eqref{eq:block}. The resultant of $g,R$ is divisible
+by $P$ by Lemma~\ref{lem:resultant}, but its degree is at most
+$b^2$. Thus it vanishes. Since $g$ is irreducible and monic, it
+divides $R$. Hence every least-degree relation here is a scalar
+multiple of $g$.
+
+Discard indices with no relation and relations without positive
+full $Y$-degree. Normalize the remaining relations to be monic and
+group the indices returning the same $R$. Keep a group $C$ only if
+\begin{equation*}
+  R(\alpha,Y)=\prod_{i\in C}F_i(\pi).
+\end{equation*}
+Every small factor survives with its whole block, since an index
+returning $g$ must divide its reduction. The retained polynomials
+have disjoint sets of fiber factors and full $Y$-degree. They are
+therefore pairwise coprime, and their degrees sum to at most $3h$.
+
+Let $D$ be the gcd of $f$ and their product, made monic in $Y$.
+It is exactly the product of the small factors. Indeed, every irreducible divisor of a retained
+polynomial has degree at most $b$, and each small factor already
+occurs as a retained polynomial by itself. Specialize the gcd and
+use a remainder tree on the local factors to select precisely the
+corresponding groups. This gives the individual small factors.
+Form $f/D$ by one exact division.
+The local factors outside these groups give its factored regular
+fiber, since $f$ was squarefree modulo $\pi$.
+
+The gcd test is needed even for $b=1$. In characteristic five
+take $f=T+Y^3-Y$ and $\pi=T$. Modulo $T^2$ the three roots are
+$T,1+2T,4+2T$. Each gives a linear relation passing the fiber
+check, yet $f$ is irreducible since it is monic and linear in $T$.
+
+For index $i$, reduce the monomials in \eqref{eq:relation} in order
+of increasing total degree, by multiplication in the quotient and
+monic division. The resulting matrix has $m_i\deg P$ rows and
+$O(b^2)$ columns over $L$. Stop at the first column dependence.
+Construction and ordinary elimination including recovery of the
+dependence cost in total
+\begin{equation*}
+  \widetilde O\biggl(\sum_i m_i(\deg P)b^4\log q\biggr)
+    =\widetilde O(hb^6\log q)=\widetilde O(h^2\log q).
+\end{equation*}
+For instance, column elimination needs at most the number of
+columns times the number of entries in field operations. If the
+matrix is wide it stops after at most one more column than rows.
+Sorting the candidates and checking the groups cost
+$\widetilde O(h(b^2+eb)\log q)$ bits. The sum of the squared degrees
+at each depth of the retained product tree is at most $9h^2$.
+Lemmas~\ref{lem:coordinates} and~\ref{lem:lift} cover the gcd and
+the initial lift.
+\end{proof}
+
+\subsection{The number of remaining local factors}
+\begin{lemma}\label{lem:few}
+After removing the small factors, reject if the remaining number
+$r$ of local factors exceeds $h^{6/7}$. The probability of rejection,
+including all earlier failures of the trial, tends to zero uniformly
+as $h$ tends to infinity.
+\end{lemma}
+
+\begin{proof}
+The probability of a bad choice in Proposition~\ref{prop:shear} is
+$O(h^{15}/q)$. Fix any good choice. By \eqref{eq:cutoff} we have
+$(3h)^{2b}\Le q^{e/2}$. Proposition~\ref{prop:cycles} bounds the
+probability of an irregular fiber by $2(3h)^2/q^e$. Give such
+fibers count zero. For any one remaining global factor with $t$
+geometric factors, \eqref{eq:short} bounds the expected count of
+its local factors of degree at most $b$ by
+$6\gcd(t,e)(1+\log b)$ at fixed $e$.
+
+For $e=1$ the gcd equals one. For $e$ uniform in $[b,2b)$,
+\begin{equation*}
+  \mathbb E_e\gcd(t,e)
+    \Le\sum_{\substack{j\mid t\\ j<2b}}j\Pr(j\mid e)
+    \Le\sum_{\substack{j\mid t\\ j<2b}}(1+j/b)
+    \Le3\,\#\{j\Ge1:j\mid t\}.
+\end{equation*}
+The divisor count is $h^{o(1)}$ uniformly for $t\Le3h$.
+Indeed, for any fixed $\epsilon>0$ and all sufficiently large
+primes $l$, each exponent $v\Ge0$ satisfies
+$v+1\Le2^v\Le l^{\epsilon v}$. For the finitely many smaller
+primes the ratios $(v+1)/l^{\epsilon v}$ are bounded.
+
+There are at most $3h/b$ remaining global factors and at most
+$3h/b$ local factors of degree greater than $b$ in all. Hence
+$\mathbb E r\Le h^{5/6+o(1)}$ for the fixed good choice.
+Markov's inequality bounds the additional rejection probability
+by $h^{-1/42+o(1)}$. The algorithm checks only the explicit degree,
+regularity and count conditions.
+\end{proof}
+
+\subsection{Squarefree factorization}
+% PP 3_ordinary/4_squarefree
+We also use a regular line without the cubic substitution. A uniform
+$Y$-direction preserves full degree and gives each geometric factor
+a nonzero $Y$ derivative except with probability $2h/q$ or less, by
+the direction estimate in Section~\ref{sec:shear}. In these coordinates
+the resultant in $Y$ with the derivative is nonzero of degree at most
+$h^2$. A random translation in the other variable therefore gives
+a regular fiber at $T=0$ except with further probability at most
+$h^2/q$. Test just the degree and the univariate gcd on the line.
+Repeat until they pass. This costs $\widetilde O(h^2\log q)$
+expected bits by Lemma~\ref{lem:coordinates}.
+
+\input{algorithms/squarefree}
+
+\begin{proposition}\label{prop:squarefree}
+For squarefree $H$ of degree $h\Ge1$ over $L$ with
+$q>(3h+2)^{1000}$, Algorithm~\ref{alg:squarefree} gives its complete
+factorization over $L$ in expected bit time \eqref{eq:fiber}.
+\end{proposition}
+
+\begin{proof}
+Every successful change of coordinates is an automorphism up to
+the scalar used in making the polynomial monic. Lemma~\ref{lem:small}
+and Proposition~\ref{prop:combine} recover precisely the irreducible
+factors in those coordinates. Their degree sum is at most $3h$.
+The inverse substitutions and normalizations therefore cost
+$\widetilde O(h^2\log q)$ bits by Lemma~\ref{lem:coordinates}.
+The original leading coefficient restores the scalar.
+
+In the cubic case write $n$ for the residual degree. For $n>0$ we
+have $n\Le3h$, $e<2b$ and $r\Le h^{6/7}$. By \eqref{eq:omega},
+$r^\omega\Le h^2$, so \eqref{eq:combine} costs
+$\widetilde O(h^2\log q)$ bits. In the linear case $r\Le h$ and
+the additional cost $\widetilde O(h^\omega\log q)$ is weighted by
+$1/(h+1)$. Together with Lemmas~\ref{lem:fiber} and~\ref{lem:small}
+this gives \eqref{eq:fiber} per attempt in expectation.
+
+By Lemma~\ref{lem:few} the probability of success tends uniformly
+to one. For the remaining finitely many degrees it is bounded below
+by the probability of selecting the linear case. The event of reaching an attempt depends only on earlier attempts.
+Summing the expected costs over the geometric series therefore
+divides the mean cost of one attempt by its success probability,
+even if a successful attempt costs more than a failed one.
+No effective threshold for $h$ is needed. The integer comparisons for the cutoffs
+use sixth and seventh powers.
+\end{proof}

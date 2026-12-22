@@ -1,0 +1,279 @@
+\section{A cubic change of coordinates}\label{sec:shear}
+% PP 2_geometry/1_shear, 2_geometry/2_specialization
+To control $r$ in \eqref{eq:combine}, we vary the fiber of a
+polynomial obtained by a cubic change of coordinates.
+\citet[Corollary~1.1 and Proposition~6.1]{Entin} studies factorization
+statistics under substitution of random polynomials, including cubics.
+Here the three nonconstant coefficients are chosen in $L$. Only the
+constant term of the substitution may range over a larger field.
+We need a degree bound for the exceptional triples in $L^3$.
+
+Let $H$ be squarefree of total degree $h\Ge1$ over $L$. Choose a
+uniform vector in $L^2$ as the $X$-direction, rejecting zero, and
+complete it to a basis. Denote the polynomial in these coordinates
+by $H(X,Y)$. We call the irreducible factors over $\overline L$
+the geometric factors. Independently choose $c_1,c_2,c_3$ uniformly
+in $L$ and set
+\begin{equation}\label{eq:shear}
+  G(Y)=c_1Y+c_2Y^2+c_3Y^3,\qquad X=T+G(Y).
+\end{equation}
+Require $\deg_X H=h$ and $c_3\ne0$. Write $f$ for the transform
+of $H$ scaled to be monic in $Y$. A geometric factor $g$ of degree
+$a$ has $\deg_X g=a$. Only its term in $X^a$ contributes degree
+$3a$ after substitution, giving a nonzero multiple of $Y^{3a}$.
+Thus $f$ has total degree and $Y$-degree $3h$. The substitution is
+invertible and preserves all factorizations.
+
+A direction is regular if each $g$ has full $X$-degree and $g_X\ne0$.
+The highest homogeneous part of $H$ excludes a fraction at most
+$h/q$ of directions. Each geometric factor has a nonzero partial
+derivative, since otherwise it would be a $p$-th power. Its vanishing
+directional derivative imposes at least one nonzero linear equation.
+Thus the probability of an irregular direction or $c_3=0$ is at
+most $(2h+1)/q$. Only full degree and $c_3\ne0$ are checked here.
+
+\subsection{Critical values}
+Fix a regular direction and scale $H$ and its geometric factors to
+be monic in $X$. For a point $A=(x,y)$ of $g=0$ at which $H_X(A)\ne0$
+write the local solution as
+\begin{equation*}
+  X=x+\alpha_A(Y-y)+\beta_A(Y-y)^2+\cdots.
+\end{equation*}
+If $g_{ij}$ is the coefficient of $U^iV^j$ in $g(x+U,y+V)$, then
+\begin{equation*}
+  \alpha_A=-g_{01}/g_{10},\qquad
+  \beta_A=-(g_{20}\alpha_A^2+g_{11}\alpha_A+g_{02})/g_{10}.
+\end{equation*}
+No division by two occurs. Both coefficients have a common
+denominator $g_X(A)^3$ and numerator degrees $O(h)$ in $x,y$.
+The function $T=X-G(Y)$ is critical at $A$ if $G'(y)=\alpha_A$.
+It then has order two after subtracting its value at $A$ precisely
+when $c_2+3c_3y\ne\beta_A$.
+
+\begin{lemma}\label{lem:critical}
+For a fixed $g$, except with probability $O(h^3/q)$, its transform
+is separable in $Y$ and there is a critical point $A$ on $g=0$
+with $H_X(A)\ne0$. Both assertions also hold for independent
+indeterminates $c_1,c_2,c_3$ over $\overline L$, with points taken
+over an algebraic closure of the new constant field.
+\end{lemma}
+
+\begin{proof}
+In the function field of $g=0$ consider
+\begin{equation*}
+  u=-g_Y/g_X-2c_2Y-3c_3Y^2.
+\end{equation*}
+Here $Y$ is transcendental over $\overline L$ and at least one of
+$2,3$ is nonzero. Modulo constants the linear map from $(c_2,c_3)$
+to $2c_2Y+3c_3Y^2$ is nonzero. The choices making $u$ constant
+therefore have probability at most $1/q$. Also discard $c_3=0$.
+For any remaining pair the $Y$ derivative after the substitution
+is $g_X(c_1-u)$ on the curve. It is nonzero. Since the transform
+is irreducible with constant leading coefficient in $Y$, it is
+separable over $\overline L(T)$.
+
+The resultant $\delta=\operatorname{Res}_X(H,H_X)$ is nonzero
+by regularity and has degree at most $h(h-1)$ by
+Lemma~\ref{lem:resultant}. Form
+\begin{equation*}
+  R(Y,Z)=\operatorname{Res}_X
+     \bigl(g,g_Y+(Z+2c_2Y+3c_3Y^2)g_X\bigr).
+\end{equation*}
+Its degree in $Z$ is $a$, with leading coefficient
+$\operatorname{Res}_X(g,g_X)\ne0$. Also $R(Y,u)=0$ in the function
+field. Remove the common factor in $\overline L[Y]$ of its
+coefficients in $Z$. The resulting polynomial still vanishes at
+$u$, so it has positive $Y$-degree since $u$ is nonconstant.
+At every $y$ its specialization is a nonzero polynomial in $Z$.
+
+Exclude the zeros in $Z$ of its leading coefficient in $Y$ and of
+its specializations at all roots of $\delta$. This excludes at most
+$a(1+h(h-1))$ choices of $c_1$. For any remaining choice there is
+a root $y$ with $\delta(y)\ne0$ and $R(y,c_1)=0$. As $g$ is monic
+in $X$, the two arguments of the resultant have a common root $x$.
+The point $(x,y)$ has the desired properties. The same argument
+works with $c_2,c_3$ independent indeterminates, followed by the
+indeterminate $c_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:transposition}
+For a fixed regular direction, except with probability $O(h^8/q)$,
+$f$ is separable in $Y$ and the Galois group of its splitting field
+over $\overline L(T)$ contains, for each geometric factor, a
+transposition of two of its roots fixing all other roots of $f$.
+The conclusions hold also for independent $c_1,c_2,c_3$ after
+extending the constants to their algebraic closure.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:critical} to at most $h$ factors. Distinct
+transforms stay distinct over the rational function field by monicity.
+We bound the probability that a critical point $A$ as in the lemma
+has higher order or shares its value with another exceptional point.
+
+Order greater than two requires
+\begin{equation*}
+  c_1+2c_2y+3c_3y^2=\alpha_A,\qquad
+  c_2+3c_3y=\beta_A.
+\end{equation*}
+These equations express $c_1,c_2$ in terms of $A,c_3$.
+Suppose a different point $A'=(x',y')$ of $H=0$ has the same value of $T$.
+Then $y'\ne y$. If $H_X(A')\ne0$ and $A'$ is critical, we have
+\begin{equation*}
+  G'(y)=\alpha_A,\qquad G'(y')=\alpha_{A'},\qquad
+  G(y)-G(y')=x-x'.
+\end{equation*}
+These equations determine the three coefficients. In the homogeneous
+system $G(Y)-G(y)$ is divisible by both $(Y-y)^2$ and $(Y-y')^2$,
+so $G$ is constant and $G(0)=0$.
+If $H_X(A')=0$, fix $A'$ and keep only the first and last equations.
+Their determinant in $c_1,c_2$ is $-(y-y')^2$, leaving $A,c_3$
+free. There are at most $h^3$ such fixed points, since
+$\delta(y')=0$ and $H$ is monic in $X$.
+
+In each case the three coefficients are rational functions of two
+curve points, or of one point and one scalar. The common denominator
+does not vanish on the indicated set. It and the numerators have
+degrees $O(h)$. Fix the component of each varying point. Substitute
+these expressions into all monomials in the $c_i$ of degree at most
+$v$, clearing the $v$-th power of the denominator. Reduce the first
+coordinate of each point by its monic component equation. This does
+not increase total degree. Even for two points on the same component
+we use separate variables. The results have degree $O(hv)$, with
+at most two free exponents and at most two exponents below $h$.
+The dimension of their span is at most $O(h^2(hv+1)^2)$.
+For $v$ a sufficiently large absolute multiple of $h^4$, this
+is smaller than $\binom{v+3}{3}$. A dependence gives a nonzero
+polynomial of degree $O(h^4)$ in the three coefficients vanishing
+on the exceptional set in question. There are at most
+$h+h^2+h^4$ choices of components and fixed points. The zero bound
+gives $O(h^8/q)$ in all. Independent indeterminates avoid the same
+equations.
+
+For each component we now have a critical value $t_0=x-G(y)$ with
+one double root $y$ and all other roots simple. Indeed, if $x(Y)$
+denotes the local power series solution, formal division writes
+$g$ as a unit times $X-x(Y)$. The order of contact with $X=t_0+G(Y)$
+therefore gives the multiplicity in the fiber. Write $w=T-t_0$.
+Over the algebraically closed constants, lift and divide out all
+the simple roots in power series in $w$. The monic quadratic left
+over reduces to $(Y-y)^2$. Its value at $y$ has order one in $w$,
+since $f_T(t_0,y)$ is a nonzero multiple of $H_X(A)$.
+After translation its linear coefficient is divisible by $w$
+and its constant coefficient has order one. Thus it is Eisenstein
+at $w$. Separability follows separately from that of $f$. The nontrivial
+automorphism of this quadratic extension of the Laurent series
+field exchanges its two roots and fixes all others. Both roots
+belong to the chosen component. Restriction to the field generated
+by all the roots over the rational function field gives the desired
+transposition, also in characteristic two.
+\end{proof}
+
+\subsection{Ordered pairs of roots}
+\begin{lemma}\label{lem:generic}
+For independent $\mathbf c=(c_1,c_2,c_3)$ the geometric Galois
+group of the transformed $g$ is the full symmetric group on $3a$
+roots. Here the geometric group is taken over
+$\overline{L(\mathbf c)}(T)$.
+\end{lemma}
+
+\begin{proof}
+First work over $\overline L(\mathbf c,T)$. Two distinct ordered
+roots $y,y'$ correspond to points $(x,y),(x',y')$ on $g=0$ with
+$T=x-G(y)=x'-G(y')$. On the open set $y\ne y'$, the coefficients
+$c_2,c_3$ are free with $c_3\ne0$, and
+\begin{equation*}
+  c_1=\frac{x-x'-c_2(y^2-y'^2)-c_3(y^3-y'^3)}{y-y'}.
+\end{equation*}
+The incidence variety is therefore an open subset of the product
+of two copies of the geometrically integral curve with the affine
+parameter plane. It is integral of dimension four. Its function
+field is algebraic over the field generated by $\mathbf c,T$,
+since $y,y'$ satisfy the transformed equation and determine $x,x'$.
+Thus $\mathbf c,T$ are algebraically independent. The algebra of
+ordered distinct roots over their rational function field is a
+finite domain, hence a field. By separability it splits into one
+copy of the splitting field per ordered pair. An orbit of pairs
+would give an idempotent by summing the corresponding coordinate
+idempotents. There can only be one orbit.
+
+The subgroup fixing the algebraic closure of the constant field
+inside an algebraic closure of $\overline L(\mathbf c,T)$ is normal,
+since this field of constants is invariant. Its image on the roots
+is the geometric group, by extension of automorphisms. It contains
+a transposition by Lemma~\ref{lem:transposition}. Conjugation by
+the doubly transitive group gives all transpositions in this normal
+subgroup.
+\end{proof}
+
+Call a choice of coordinates and cubic \emph{good} if the direction
+is regular, $c_3\ne0$, $f$ is separable in $Y$ and the Galois group
+over $\overline L(T)$ acts on its roots as the full product of
+the symmetric groups for the geometric factors.
+
+\begin{proposition}\label{prop:shear}
+The probability of a choice which is not good is $O(h^{15}/q)$.
+\end{proposition}
+
+\begin{proof}
+Fix a regular direction. We bound the exceptional set for double
+transitivity on each individual root set. For a factor $g$ of
+degree $a$, start with independent $\mathbf c$. Denote the $3a$
+roots by $y_i$ and put $N=3a(3a-1)$. With a new indeterminate $u$
+form the polynomial
+\begin{equation*}
+  R(T,Z)=\lambda^N\prod_{i\ne j}(Z-y_i-u y_j),
+  \qquad \lambda=c_3^a.
+\end{equation*}
+Here $\lambda$ is the leading coefficient after substitution in
+the $X$-monic $g$, before normalization in $Y$.
+
+The coefficient of $Z^{N-j}$ before multiplication by $\lambda^N$
+is symmetric and homogeneous of degree $j$ in the roots. It is a
+polynomial of weighted degree $j$ in their elementary symmetric
+functions, with weight $i$ for the $i$-th function. The latter has
+degree at most $i$ in $T$ by full $Y$-degree, and denominator
+$\lambda$ with numerator of degree at most $a$ in $\mathbf c$.
+Thus $R$ is a polynomial in all the variables, of total degree
+$N$ in $T,Z$ and degree $O(aN)$ in $\mathbf c$.
+
+The $N$ values $y_i+u y_j$ are distinct. Extending algebraically
+closed constants to include $u$ and then taking their algebraic
+closure preserves the geometric group. Indeed, a primitive element
+of the separable splitting field has a primitive irreducible plane
+equation over the original algebraically closed constants after
+clearing denominators. This equation stays irreducible on extending
+constants, so the splitting field retains its degree. By
+Lemma~\ref{lem:generic} the $N$ values form a single orbit.
+Since its leading $Z$-coefficient is constant in $T$, $R$ is
+absolutely irreducible in $T,Z$ over $\overline L(\mathbf c,u)$.
+
+By the effective Noether forms of \citet[Theorem~7]{Kaltofen},
+in arbitrary characteristic there is a form of degree at most
+$12N^6$ in the coefficients of a plane polynomial of degree $N$
+which vanishes on reducible polynomials over the algebraic closure
+and is nonzero on this $R$. After substitution it is a nonzero
+polynomial in $\mathbf c,u$. Take a nonzero coefficient in $u$.
+Its degree in $\mathbf c$ is
+\begin{equation*}
+  O(aN^7)=O(a^{15}).
+\end{equation*}
+For any separable specialization with $c_3\ne0$ where double
+transitivity fails, the ordered pairs split into at least two
+orbits. With $u$ transcendental, the orbit products
+factor $R$ over $\overline L(u,T)$, up to a scalar. By Gauss's
+lemma $R$ is then reducible in $T,Z$, so the chosen coefficient
+vanishes.
+
+Since the component degrees $a$ sum to $h$, their fifteenth powers
+sum to at most $h^{15}$. Sum the zero bounds and include
+Lemma~\ref{lem:transposition} and the direction estimate.
+This gives the asserted probability. Outside the exceptional set,
+the full group acts doubly transitively on each root set by
+surjectivity of restriction. Fix one root set. The transposition
+from Lemma~\ref{lem:transposition} fixes every root outside this
+set. So does each of its conjugates, since the full group preserves
+each root set. These conjugates give all transpositions on the
+chosen set. Hence the group contains each symmetric group acting
+on its own and is their direct product.
+\end{proof}

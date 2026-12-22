@@ -1,0 +1,49 @@
+\documentclass[11pt,letterpaper]{article}
+\input{preamble}
+\input{algorithms/layout}
+\title{Factoring Bivariate Polynomials\\over Finite Fields}
+\author[1]{Xuda Ye}
+\author[2]{Zhihan Zhang}
+\affil[1]{Department of Mathematics, Purdue University}
+\affil[2]{Department of Computer Science and Operations Research, Université de Montréal}
+\hypersetup{pdfauthor={Xuda Ye, Zhihan Zhang}}
+\date{}
+
+\begin{document}
+\linespread{1.065}\selectfont
+\thispagestyle{empty}
+\maketitle
+\pagestyle{fancy}
+
+\input{sections/01-introduction}
+\Needspace{12\baselineskip}
+\input{sections/02-local}
+\Needspace{12\baselineskip}
+\input{sections/03-projection}
+\Needspace{12\baselineskip}
+\input{sections/04-recombination}
+\FloatBarrier
+\Needspace{12\baselineskip}
+\input{sections/05-shear}
+\Needspace{12\baselineskip}
+\input{sections/06-cycles}
+\Needspace{12\baselineskip}
+\input{sections/07-small}
+\FloatBarrier
+\Needspace{12\baselineskip}
+\input{sections/08-factorization}
+\FloatBarrier
+\input{sections/ai-use}
+
+\clearpage
+\appendix
+\input{appendices/a-planes}
+\Needspace{12\baselineskip}
+\input{appendices/b-absolute}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

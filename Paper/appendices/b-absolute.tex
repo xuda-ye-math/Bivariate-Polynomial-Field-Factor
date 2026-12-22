@@ -1,0 +1,253 @@
+\section{Absolute factors from plane sections}\label{sec:absolute}
+% PP 6_multivariate/4_norms, 6_multivariate/5_absolute
+Keep $\ell\Ge3$ and suppose
+\begin{equation}\label{eq:smallfield}
+  M\Le\log^{O(1)}\bigl(B_\ell(d)+2\bigr).
+\end{equation}
+We apply Theorem~\ref{thm:factor} over an extension large enough
+to split a plane section into all its absolute factors.
+For an ordinary factor of degree $h$ this costs
+$\widetilde O(h^3)$ bits, which fits $B_\ell(h)$.
+We lift only one factor and its complement. To check the result
+we need to compute a norm without writing every conjugate on a
+table of degree $h$.
+
+\subsection{A norm and its first variation}
+Let $L/K$ have degree polylogarithmic in $B_\ell(d)+2$ and let
+$q=|L|>(3h+2)^{1000}$ for the current degree $h\Ge1$.
+In the field size and grid conditions of Appendix~\ref{sec:planes}
+use $h$ in place of $d$. Logarithmic factors still refer to the
+original input. For a degree $e$ extension $E/L$ in a power
+basis write $\gamma$ for the $q$-power map on coefficients.
+Under \eqref{eq:smallfield} a field operation or a $q$-th power in
+$E$ costs $\widetilde O(e)$ bits by Section~\ref{sec:local} and
+binary powering.
+
+\begin{lemma}\label{lem:norm}
+Suppose $h=ea\Le d$ with $e,a\Ge1$. For $G,V$ of total degrees at
+most $a$ in $\ell$ variables over $E$, a Las Vegas algorithm computes
+both coefficient tables over $L$ of the product
+\begin{equation}\label{eq:norm}
+  \prod_{i=0}^{e-1}\bigl(\gamma^iG+\epsilon\,\gamma^iV\bigr)
+     \pmod{\epsilon^2}.
+\end{equation}
+Its expected bit complexity is
+$\widetilde O(B_\ell(h))$.
+\end{lemma}
+
+\begin{proof}
+Each output has degree at most $h$ and coefficients fixed by
+$\gamma$. Keep two variables $X,Y$ free. Evaluate the other
+$\ell-2$ variables on the degree $h$ grid of \eqref{eq:grid}
+with nodes in $L$. Pad each of the $O(a^2)$ input coefficients
+in $X,Y$ to degree $h$ in the remaining variables. Since evaluation
+commutes with coefficient Frobenius, we can form the products on
+the resulting bivariate slices. Interpolate the $O(h^2)$ output
+coefficients over $L$. Applying \eqref{eq:tables} twice gives
+the bit cost of these transformations
+\begin{equation*}
+  \widetilde O\bigl((ea^2+h^2)B_{\ell-2}(h)\bigr)
+    \ \subseteq\ \widetilde O(B_\ell(h)).
+\end{equation*}
+It suffices to spend
+$\widetilde O(h^2)$ bits per slice.
+
+Write $E=L[\beta]$ with monic defining polynomial $\pi$.
+Draw $a+1$ independent uniform $c_j\in L$. Set
+\begin{equation*}
+  \beta_j=\beta+c_j,\qquad \pi_j(X)=\pi(X-c_j).
+\end{equation*}
+Require the product of the $\pi_j$ to be squarefree. A collision
+forces $c_j-c_k=\gamma^i\beta-\beta$ for some $0\Le i<e$.
+Thus the probability of failure is at most
+$\binom{a+1}{2}e/q<1/2$. Translations, a product tree and a gcd
+cost $\widetilde O(e(a+1))$ bits per trial. Reuse these points on
+every slice.
+
+Generate the $e$ conjugates of the two input polynomials on a
+slice by successive coefficient powers. Evaluate every coefficient
+in $Y$ at the $a+1$ points in $X$, keeping each point fixed while
+the coefficients run over the conjugates. Generation and evaluation
+together cost $\widetilde O(e^2a^2)$ bits, since there are $O(ea)$
+univariate polynomials of degree at most $a$ over $E$.
+At each point multiply the $e$ polynomials in $Y$ modulo
+$\epsilon^2$ by a balanced tree. Their degrees sum to at most $h$,
+giving cost $\widetilde O(eh)$ bits per point. Both estimates give
+$\widetilde O(h^2)$ bits for the slice.
+
+For any output coefficient in $Y$ the unknown polynomial in $X$
+belongs to $L[X]$. If its value at $\beta_j$ is $U_j(\beta)$
+with $\deg U_j<e$, its residue modulo $\pi_j$ is $U_j(X-c_j)$.
+The sum $e(a+1)$ of the modulus degrees exceeds $h$, so Chinese
+remaindering recovers the coefficient. Translations and reconstruction
+cost $\widetilde O(h)$ bits per coefficient. This proves the bound.
+\end{proof}
+
+\subsection{A field for the plane factor}
+Fix a normalized irreducible factor $H$ over $K$ of degree $h$.
+Choose $L$ afresh by Lemma~\ref{lem:field} for this $h$, so that
+$[L:K]$ is prime to $h$. Write $\sigma$ for coefficient $|K|$-th
+powers. The $\sigma$-orbit length of any absolute factor of $H$
+divides $h$. Thus $\gamma=\sigma^{[L:K]}$ is transitive on the same
+orbit and $H$ remains irreducible over $L$.
+
+\begin{lemma}\label{lem:planefield}
+Let $f\in L[x,Y]$ be monic of full $Y$-degree $h$. In expected
+$\widetilde O(h^3)$ bits we can test irreducibility over $L$ and,
+if irreducible, find its number $e$ of absolute factors and one
+monic absolute factor $A$ of degree $a=h/e$. We can give the
+coefficients of $A$ in $E=L[\theta]$ and a polynomial of degree
+$e$ over $K$ defining both $K_e=K[\theta]$ over $K$ and $E$ over $L$.
+\end{lemma}
+
+\begin{proof}
+Test by Theorem~\ref{thm:factor}. In the irreducible case the
+absolute factors form one orbit of equal degrees. They are all
+defined over the degree $h$ extension $L_h/L$. Construct $L_h$
+by testing uniform monic polynomials. The test of
+Section~\ref{sec:local} needs at most $h$ successive $q$-th powers
+and $O(h)$ gcds at length $h$ per candidate. The expected number
+of candidates is at most $2h$, giving $\widetilde O(h^3)$ bits.
+
+Put $w=[L:\mathbb F_p]$. As in Lemma~\ref{lem:field}, use powers
+of a random element to pass to a single prime field basis of
+dimension $hw$. Ordinary elimination costs $\widetilde O(h^3)$
+bits, since $w$ is polylogarithmic in the original table length.
+Store the images of the $w$ basis elements of $L$, so that each
+coefficient of $f$ enters the new basis in $\widetilde O(h)$ bits.
+Now apply Theorem~\ref{thm:factor} over $L_h$. Its element length
+is $\widetilde O(h)$, so this costs $\widetilde O(h^3)$ expected
+bits and supplies the full absolute factorization. If $e=1$, take
+$A=f$, $\theta=0$ and defining polynomial $Z$.
+
+Otherwise the fixed space of $\sigma^e$ in $L_h$ is $K_e$.
+Construct the matrix by $e$ successive applications of $\sigma$
+to each basis element and take the kernel after subtracting the
+identity. This costs $\widetilde O(eh^2+h^3)$ bits. For a uniform
+$\theta$ in the fixed space, require the columns
+\begin{equation*}
+  b_j\theta^i,\qquad 0\Le i<e,\quad 1\Le j\Le w,
+\end{equation*}
+to have rank $ew$ over $\mathbb F_p$, where the $b_j$ form the
+basis of $L$. Because $[L:K]$ is prime to $e$, the two powers
+$\sigma,\gamma$ generate the same group on $K_e$. Thus the degree
+of $\theta$ over $L$ equals its degree over $K$, and the full
+degree test succeeds with probability at least one half.
+
+Apply a left inverse of this column matrix to $\theta^e$ to read
+the common defining polynomial, using the inverse inclusion into
+$K$ on its coefficients. Choose a factor and make it monic in $Y$.
+Its coefficients belong to the unique degree $e$ extension of $L$
+in $L_h$. The same left inverse gives their coordinates in $E$.
+The cost is $\widetilde O(he)$ bits per coefficient and
+$\widetilde O(he a^2)$ in total, within the claimed bound.
+\end{proof}
+
+\subsection{Lifting one representative}
+\begin{lemma}\label{lem:representative}
+For $H$ as above one can find a normalized absolute factor $G$
+and its smallest coefficient field $K_e$ in a power basis over $K$
+in expected bit time $\widetilde O(B_\ell(h))$.
+\end{lemma}
+
+\begin{proof}
+Draw the coordinates in \eqref{eq:plane}, require $\eta\ne0$ and
+full $Y$-degree, and make the transform $S$ of $H$ monic in $Y$.
+Require $S_0$ squarefree. For $f=S(\eta x,Y)$ apply
+Lemma~\ref{lem:planefield}, requiring irreducibility over $L$.
+On failure redraw the coordinates. When $e=1$ the
+plane section is absolutely irreducible, so $H$ is too, since
+restriction preserves the degree of every factor. Return $H$ over
+$K$ in this case.
+
+For $e>1$ lift the coprime monic pair
+$A(0,Y),S_0/A(0,Y)$ over $E$ for $S$ modulo $\mathfrak m^{a+1}$.
+Let $J$ be the first representative of transverse degree at most $a$.
+Require
+\begin{equation*}
+  \deg J=a,\qquad J(\eta x,Y)=A(x,Y),\qquad
+  \prod_{i=0}^{e-1}\gamma^iJ=S.
+\end{equation*}
+Check the product by Lemma~\ref{lem:norm} with zero variation.
+The restriction proves that $J$ is absolutely irreducible, since
+all its factors have full $Y$-degree. Its conjugates are distinct
+by their restrictions. Hence $e$ is the number of absolute factors
+of $H$.
+
+Undo the affine change on $J$ over $E$ and normalize in the original
+coordinates to get $G$. Its $\sigma$-orbit now has length $e$.
+Its coefficients therefore generate $K_e$ over $K$. Their coordinates
+in powers of $\theta$ over $L$ belong to $K$, since the same powers
+give a basis of $K_e$ over $K$. Read them through the inverse inclusion.
+The order of these steps matters because the affine parameters can
+lie outside $K$.
+
+On the event of Lemma~\ref{lem:plane} the geometric factors restrict
+bijectively and equivariantly to those of $f$. In particular $f$ is
+irreducible over $L$. The component corresponding to $A$ has degree
+$a$ and is defined over $E$ in the new coordinates. Its monic form
+and its complement solve the prescribed lifting problem, so all
+checks succeed by uniqueness. The expected trial count is bounded.
+
+The plane cost fits since $h^3\Le6B_\ell(h)$. For lifting, copy
+into $E$ only the coefficients through transverse degree $a$.
+By \eqref{eq:series} this conversion and the lift together cost
+$\widetilde O(ehB_{\ell-1}(a))$ bits. Since
+$B_{\ell-1}(a)/B_{\ell-1}(h)\Le (a+1)/(h+1)\Le2/e$, the cost fits
+by \eqref{eq:tables}. Likewise $eB_\ell(a)\Le2B_\ell(h)$ covers
+the inverse coordinate change and descent.
+\end{proof}
+
+\subsection{The constant field}
+\begin{corollary}\label{cor:absolute}
+For $\ell\Ge3$ under \eqref{eq:smallfield}, a Las Vegas algorithm
+computes the ordinary factorization with multiplicities and, for
+each normalized
+ordinary factor $H$, a normalized absolute factor $G$, its smallest
+coefficient field $K_e$ and an embedding of $K_e$ as the full
+constant field of
+\begin{equation*}
+  \operatorname{Frac}\bigl(K[X_1,\ldots,X_\ell]/(H)\bigr).
+\end{equation*}
+The expected bit complexity is $\widetilde O(B_\ell(d))$.
+The image of the generator is a quotient of polynomials over $K$
+of degrees below $\deg H$. The other absolute factors are specified
+by coefficient Frobenius.
+\end{corollary}
+
+\begin{proof}
+Use Corollary~\ref{cor:ordinary} and Lemma~\ref{lem:representative}.
+Fix $H$ of degree $h$. Reduction modulo $G$ embeds its function field
+in the function field of $G$ over $\overline K$. Indeed a polynomial
+over $K$ divisible by $G$ is divisible by its full conjugate product
+$H$, with quotient over $K$ by Frobenius invariance.
+Every element algebraic over $K$ in the larger field is a scalar,
+since its polynomial splits over $\overline K$. The map $\sigma^e$
+fixes $G$ and acts trivially on $K$ and the variables. Hence it fixes
+the embedded field pointwise, so such a scalar lies in $K_e$.
+For $e=1$ the generator zero is represented by $0/1$.
+
+For $e>1$ choose a coordinate derivative $\partial$ with $\partial H\ne0$.
+It exists by perfection and irreducibility. The degree bound
+$\deg\partial H<h$ implies that it is nonzero modulo $G$.
+In the original coordinates take $V=\theta\,\partial G$
+in \eqref{eq:norm}, and write $G_i=\gamma^iG$. The two outputs are
+\begin{equation*}
+  H=\prod_{i=0}^{e-1}G_i,\qquad
+  P=\sum_{i=0}^{e-1}(\gamma^i\theta)(\partial G_i)
+                 \prod_{j\ne i}G_j.
+\end{equation*}
+Both are defined over $K$, since the pairs
+$(G_i,\gamma^i\theta)$ form a complete $\sigma$-orbit by coprimality
+of $[L:K]$ and $e$. Also $\deg P<h$.
+Modulo $G$ only the term with $i=0$ remains, giving
+$P\equiv\theta\,\partial H\pmod G$. Hence $P/\partial H$ maps to
+$\theta$. This identifies the full constant field.
+
+Scan the nonzero terms of $H$ for a positive exponent prime to $p$.
+This search, the two differentiations and the field conversions cost $\widetilde O(B_\ell(h)+eB_\ell(h/e))$
+bits. Apply Lemma~\ref{lem:norm} for the same table bound.
+The degrees of the distinct $H$ sum to at most $d$, so
+\eqref{eq:ratio} bounds the total cost and output length. Every
+absolute factor has the multiplicity of its ordinary factor.
+\end{proof}

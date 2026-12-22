@@ -1,0 +1,171 @@
+\section{Factoring over a finite field}\label{sec:introduction}
+% PP 1_arithmetic/1_model, 3_ordinary/5_factorization
+We factor a nonzero polynomial $F\in K[X,Y]$ over a finite field $K$.
+The input gives the characteristic $p$ in binary and, for a proper
+extension of $\mathbb F_p$, one monic irreducible polynomial defining
+$K$ over $\mathbb F_p$. We measure the degree and coefficient length by
+\begin{equation*}
+  d=\deg F,\qquad M=\lceil\log |K|\rceil,
+\end{equation*}
+where the degree is total and logarithms are binary, except for $\ln$.
+The input lists all $\binom{d+2}{2}$ coefficients in the given power
+basis. Each prime field coordinate is an integer in
+$[0,p)$ and occupies $\lceil\log p\rceil$ bits,
+including leading zeros. The table has no index of nonzero entries.
+We use lexicographic order with $X$ before $Y$ and normalize
+each factor to have leading coefficient one in the original coordinates.
+
+We count bit operations, including memory access, independent fair
+random bits, failed trials and output. We allow random access with
+the bit cost of the address and the data accessed. A Las Vegas
+algorithm terminates almost surely and is correct whenever it returns.
+The expectation is over its random choices for each fixed input.
+We write $\widetilde O$ to suppress fixed powers of $\log(d+M+2)$.
+A nonzero constant is returned as a scalar in $\widetilde O(M)$ bit
+operations.
+
+\begin{maintheorem}\label{thm:factor}
+For $d\Ge1$ a uniform Las Vegas algorithm computes the leading
+coefficient of $F$, its distinct normalized irreducible factors over
+$K$ and their multiplicities in expected bit time
+\begin{equation}\label{eq:main}
+  \widetilde O\bigl(dM\max\{d,M\}\bigr).
+\end{equation}
+\end{maintheorem}
+
+There is no restriction on the relative sizes of $d$ and $M$.
+For $K=\mathbb F_p$ we have $M=\lceil\log p\rceil$.
+For $K=\mathbb F_{p^k}$ the length $M=\lceil k\log p\rceil$ can
+grow even in fixed characteristic.
+
+\subsection{The dense input length}
+% PP 3_ordinary/6_tightness
+\begin{maincorollary}\label{cor:tight}
+For $M\Le d$ the bound in Theorem~\ref{thm:factor} is optimal up to
+logarithmic factors. Over every fixed finite field the expected bit
+cost is $\widetilde O(d^2)$ and the degree exponent two is optimal.
+\end{maincorollary}
+
+\begin{proof}
+Fix the coefficient of $X^d$ to be one. The other
+$\binom{d+2}{2}-1$ coefficients are arbitrary. Multiplication recovers
+the input from every complete answer. Counting distinct binary strings
+therefore gives a worst-case output length of $\Omega(d^2M)$ bits.
+The same lower bound holds for expected time, since even the shortest
+correct answers distinguish the inputs. For $M\Le d$, \eqref{eq:main}
+gives $\widetilde O(d^2M)$.
+\end{proof}
+
+The ratio of \eqref{eq:main} to the table length is bounded, up to
+logarithmic factors, by $\max\{1,M/d\}$. The same optimality statement
+thus holds whenever $M/d$ is at most a fixed power of $\log(d+M+2)$.
+For example, when $M$ has order $d$, the table itself has order $d^3$
+bits. For $d\Ge3$ even deciding irreducibility requires reading a
+constant fraction of the table in the worst case.
+
+\begin{proposition}\label{prop:reading}
+Let $d\Ge3$. On some fixed squarefree input of degree $d$, every
+Las Vegas algorithm deciding irreducibility over $K$ reads at least
+$Md(d+1)/2$ coefficient bits almost surely. If the algorithm terminates
+almost surely and has error probability at most $\delta<1/2$ on each
+input, the same lower bound multiplied by $1-2\delta$ holds in
+expectation.
+\end{proposition}
+
+\begin{proof}
+Take a monic irreducible $g\in K[X]$ of degree $d-1$ and set
+$F=(X-1)g$. It is squarefree and reducible.
+For every $c\in K^\times$ and $i,j\Ge0$ with $j>0$ and $i+j\Le d$,
+consider the perturbation
+\begin{equation*}
+  (X-1)g(X)+cX^iY^j.
+\end{equation*}
+It is absolutely irreducible. Indeed $g(0)g(1)\ne0$, so it
+is primitive in $Y$ over $\overline K[X]$ and satisfies Eisenstein's
+criterion at $X-1$.
+
+There are $d(d+1)/2$ entries involving $Y$. Every bit of each such
+entry of $F$ can be changed from zero to one to give a valid nonzero
+coefficient, since $2^a<p$ for $0\Le a<\lceil\log p\rceil$.
+There are at least $M$ bits in each entry. Run the algorithm on $F$
+and on one changed input with the same random bits. Until the changed
+bit is read the runs agree. If neither run reads it, one answer must
+be wrong, apart from a null event. Thus each indicated bit is read on
+$F$ with probability at least $1-2\delta$. Sum these probabilities.
+For zero error all the indicated bits are read almost surely.
+\end{proof}
+
+\subsection{Earlier bounds}
+Over a fixed finite field, \citet{KaltofenShoup} gave a randomized
+algorithm for univariate factorization using an expected
+$O(d^{1.815})$ field operations. Fast modular composition led to the classical
+$d^{3/2+o(1)}$ expected bit bound of
+\citet[Theorem~8.6]{KedlayaUmans}. Thus factoring a single
+degree $d$ line restriction costs less than reading the dense
+bivariate table. For varying fields we use the more precise
+dependence on the characteristic and extension degree in
+\citet[Corollary~5.1]{HLFactor}.
+
+For bivariate polynomials \citet[Theorems~4.2 and~6.3]{GaoLauder}
+analyzed Hensel lifting on uniformly distributed inputs.
+For example, when $|K|>4d^2$ their second estimate averages over
+polynomials of total degree $d$ that are monic of degree $d$ in
+the first variable. With fast arithmetic one run of their
+Algorithm~6.2 uses, on average, nearly linear time in the number
+of coefficients, measured in field operations apart from univariate
+factorization. In Theorem~\ref{thm:factor}
+the input is fixed throughout the expectation.
+
+For each fixed input of positive partial degrees $d_X,d_Y$ with
+$|K|\Ge10d_Xd_Y$, \citet[Theorem~2]{Lecerf} gives a randomized
+reduction to univariate factorizations of degree sum at most
+$d_X+d_Y$. Apart from sampling, a trial uses
+$\widetilde O([K:\mathbb F_p](d_Xd_Y)^{3/2})$ prime field operations.
+It detects failure and succeeds with probability at least one half.
+For a fixed field one can use an extension of degree
+$O(\log(d+2))$ and descend by products of conjugates. Sampling
+and arithmetic then cost only logarithmic factors per element.
+The resulting expected bit bound is $\widetilde O(d^3)$.
+Theorem~\ref{thm:factor} reduces this to $\widetilde O(d^2)$.
+
+\subsection{Local factors and recombination}
+% PP 3_ordinary/1_closed_points to 3_ordinary/4_squarefree
+After passing to a sufficiently large finite extension and choosing
+affine coordinates, a squarefree bivariate polynomial has a squarefree
+line specialization of the same degree. Each irreducible factor over
+the working field then gives a block of local factors on the fiber.
+We seek these blocks.
+
+Let $r$ be the number of local factors. In the logarithmic derivative
+method of \citet{BHKS}, each local factor gives a column and the
+indicators of the desired blocks satisfy linear equations.
+A separate expansion of each column to precision proportional to $d$
+can involve order $rd^2$ coefficients. In the integer case,
+\citet[Lemma~3.3]{YZ} apply a common random functional to all
+the columns by descending a product tree. We use the same operation
+over a polynomial residue ring. One pairing per column gives a
+sequence of coefficients at infinity. For a fixed vector, if the
+first $r$ coefficients are dependent as linear forms in the random
+weights, its logarithmic derivative sum agrees modulo the lifting
+power, after clearing a denominator of degree less than $r$, with
+a polynomial of bounded degree. In large characteristic a
+derivative separates the blocks. In small characteristic we use the
+prime field equation on additional fibers.
+
+Even after this projection, solving a system of order $r$ can cost
+more than reading the input. We change the coordinates by a cubic
+polynomial and remove all factors of small total degree before
+solving the system. A bound for short Frobenius cycles controls the
+number of remaining local factors. The geometric conditions used in
+this count need no algorithmic test. We check the degrees and products
+of the proposed factors directly.
+
+Section~\ref{sec:local} gives the local arithmetic and certification.
+Sections~\ref{sec:projection} and~\ref{sec:recombination} derive the
+projection tests. The change of coordinates in Section~\ref{sec:shear}
+and the cycle count in Section~\ref{sec:cycles} give the squarefree
+algorithm of Section~\ref{sec:small}. Section~\ref{sec:factorization}
+restores multiplicities, descends to $K$ and separates the cost of
+univariate factorization. Appendices~\ref{sec:planes}
+and~\ref{sec:absolute} treat ordinary and absolute factorization
+by plane sections in three or more variables.

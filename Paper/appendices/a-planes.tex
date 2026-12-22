@@ -1,0 +1,297 @@
+\section{Plane sections in more variables}\label{sec:planes}
+% PP 6_multivariate/1_tables to 6_multivariate/3_ordinary
+Let $F\in K[X_1,\ldots,X_\ell]$ have total degree $d\Ge1$
+($\ell\Ge3$). For a total degree bound $h$ in $s$ variables set
+\begin{equation*}
+  B_s(h)=\binom{h+s}{s}.
+\end{equation*}
+The input lists the $B_\ell(d)$ coefficients, with the field
+representation and normalization of Section~\ref{sec:introduction}.
+Throughout the appendices $\widetilde O$ allows fixed powers of
+$\log(B_\ell(d)+M+2)$, also when processing smaller factors.
+
+The reduction by a common line and a plane is classical. See
+\citet[Algorithm~2 and Proposition~5]{LecerfMulti} and
+\citet[Corollary~11.5.36 and Remark~11.5.37]{KL}.
+Already $d^3\Le6B_\ell(d)$, so a cubic bivariate cost over a fixed
+field fits the size of this table. We give the bit count with
+variable $\ell$ and $M$, including the steps for multiplicities.
+
+\subsection{Operations on total degree tables}
+For $h,s\Ge1$ the table contains the zero-one vectors on
+$\min(s,h)$ coordinates. Hence
+\begin{equation}\label{eq:tables}
+  \min(s,h)\Le\log B_s(h),\qquad
+  hB_{s-1}(h)=\frac{hs}{h+s}B_s(h)\Le B_s(h)\log B_s(h).
+\end{equation}
+For $1\Le a\Le h$ we have
+\begin{equation}\label{eq:ratio}
+  \frac{B_s(a)}{B_s(h)}
+     =\prod_{j=1}^s\frac{a+j}{h+j}
+     \Le\frac{a+1}{h+1}.
+\end{equation}
+Thus positive degrees summing to at most $h$ give tables of
+combined length at most $2B_s(h)$. Keeping the first two factors
+in \eqref{eq:ratio} gives the bound $6(a/h)^2$ for $s\Ge2$.
+
+\begin{lemma}\label{lem:tables}
+Over a field with $q>d$ elements, products of total degree tables
+in $s\Le\ell$ variables whose degree bounds sum to at most $h\Le d$
+cost $\widetilde O(B_s(h)\log q)$ bits. The same bound holds for
+evaluation and interpolation on the grid
+\begin{equation}\label{eq:grid}
+  \bigl\{(x_{\alpha_1},\ldots,x_{\alpha_s}):
+       \alpha_i\Ge0,\ \textstyle\sum_i\alpha_i\Le h\bigr\},
+\end{equation}
+where $x_0,\ldots,x_h$ are distinct field elements.
+\end{lemma}
+
+\begin{proof}
+We use the lower set algorithm of \citet[Theorem~7]{HS}.
+An exponent vector is stored by its positive entries and their
+indices. By \eqref{eq:tables} each list has polylogarithmic bit
+length. Enumerate the vectors by appending a larger index and a
+positive entry within the remaining degree bound, stopping at
+zero remaining degree. Each partial vector is itself an output.
+Sorting gives the correspondence with the prescribed table order.
+
+For each axis, fix the exponents on the other axes to form columns.
+Generate just the nontrivial columns, by sorting all positive entries
+by axis and list of other exponents and inserting the zero entry once
+per column. Their combined length over all axes is at most
+\begin{equation*}
+  2\sum_{|\alpha|\Le h}\#\{j:\alpha_j>0\}
+     \Le 2B_s(h)\log B_s(h).
+\end{equation*}
+A grid point uses the same list with default coordinate $x_0$.
+
+On a column of length $v$ convert to the Newton basis
+$\prod_{i<j}(X-x_i)$, $0\Le j<v$. Divide by the product for the
+first half of the nodes, then recurse on the remainder for the
+first half and the quotient for the second. The reverse operation
+multiplies the second result by that product and adds the first.
+This costs $\widetilde O(v\log q)$ bits each way.
+Change all axes to Newton bases first, which only decreases
+exponents. Now evaluate along each axis. A value at index $i$
+uses only Newton indices at most $i$, since higher basis elements
+vanish there. The lower set therefore contains every needed entry.
+Invert by reversing the column operations using univariate
+interpolation. Pointwise multiplication between evaluation and
+interpolation gives the product. The case of a single entry is
+immediate.
+\end{proof}
+
+Let $T=(T_2,\ldots,T_\ell)$ and $\mathfrak m=(T_2,\ldots,T_\ell)$.
+Choose an extension $L/K$ with $q=|L|>(3d+2)^{1000}$ by
+Lemma~\ref{lem:field}. Consider the coordinates, line and plane
+\begin{equation}\label{eq:plane}
+  X_1=\nu_1+Y,\quad X_j=\nu_j+b_jY+T_j\ (2\Le j\Le\ell),
+  \qquad T=0,\quad T=\eta x.
+\end{equation}
+Here $\eta=(\eta_2,\ldots,\eta_\ell)$, and the parameters are sampled
+independently and uniformly in $L$. A subscript zero on a polynomial
+denotes its restriction to $T=0$.
+
+The coordinate change, its inverse and both restrictions cost
+$\widetilde O(B_\ell(h)\log q)$ bits at degree $h\Ge1$.
+Translations use the columns of Lemma~\ref{lem:tables}. For the
+shear in $T_j$, fix the remaining exponents and the sum of the
+$T_j,Y$ exponents. In this homogeneous column set $Y=1$, translate
+by $b_j$ and homogenize again. At least half the entries of each
+nontrivial column have positive $T_j$ exponent, so the same length
+estimate applies. On the plane, replace $T^\alpha$ by
+$\eta^\alpha x^{|\alpha|}$ using just the positive indices.
+
+\begin{lemma}\label{lem:series}
+With $Y$-degree $O(h)$, products and monic division in $Y$ modulo
+$\mathfrak m^{a+1}$, $0\Le a\Le d$, have bit complexity
+\begin{equation}\label{eq:series}
+  \widetilde O\bigl(h B_{\ell-1}(a)\log q\bigr).
+\end{equation}
+At the same cost one can lift a factorization of the line
+restriction of a monic polynomial of $Y$-degree $h$ into coprime
+monic factors, given the polynomial at that precision. For $a=h$,
+this bound is $\widetilde O(B_\ell(h)\log q)$. At total degree at
+most $h$, division by a monic polynomial of full $Y$-degree is then
+exact in the sense that both quotient and remainder are recovered.
+\end{lemma}
+
+\begin{proof}
+Set $T_\ell=W$ and $T_j=W Z_j$ for $2\Le j<\ell$. The power of
+$W$ records total transverse degree. Its coefficient at power $i$
+has degree at most $i$ in the $Z_j$ and the original exponents can
+be recovered uniquely. Evaluate each coefficient in $W,Y$ on
+\eqref{eq:grid} of degree $a$ in $\ell-2$ variables. At each point
+multiply in $W,Y$ and discard powers of $W$ above $a$.
+Every retained coefficient still has $Z$-degree at most $a$, so
+interpolation is exact. Lemma~\ref{lem:tables} gives cost
+$\widetilde O(h(a+1)B_{\ell-2}(a)\log q)$, within \eqref{eq:series}
+by \eqref{eq:tables}, also for $a=0$.
+
+Reverse division uses only these products and additions. For lifting
+apply the proof of Lemma~\ref{lem:lift} with precision
+$\mathfrak m^j$ doubled to $\mathfrak m^{\min(2j,a+1)}$.
+Two errors in $\mathfrak m^j$ have product zero at the new precision,
+so the same correction and inverse formulas give existence and
+uniqueness. The sum of the $Y$-degrees at each depth is at most $h$.
+The case $a=h$ follows from \eqref{eq:tables}. For full $Y$-degree
+of the divisor, long division never increases total degree, so
+reduction modulo $\mathfrak m^{h+1}$ loses no term of either result.
+\end{proof}
+
+\subsection{Preserving the factors}
+\begin{lemma}\label{lem:plane}
+For a fixed squarefree polynomial of degree $1\Le h\Le d$ over $L$,
+except with probability $O(h^4/q)$ the following hold in
+\eqref{eq:plane}. Every geometric factor has full $Y$-degree and
+nonzero $Y$ derivative. The line restriction is squarefree of full
+degree, $\eta\ne0$, and the geometric factors restrict to distinct
+absolutely irreducible factors on the plane. The irreducible factors
+over $L$ then remain irreducible over $L$ on the plane.
+\end{lemma}
+
+\begin{proof}
+For a geometric factor of degree $a$, the top form at $(1,b)$
+is nonzero as a polynomial in $b$, by homogeneity. The derivative
+in that direction is a nonzero affine expression in $b$ with
+polynomial coefficients, since some partial derivative is nonzero.
+The two failure probabilities sum to at most $2h/q$ over all factors.
+Before translation the resultant with the $Y$ derivative of the
+whole polynomial is now nonzero, of degree at most $h^2$ in $T$
+by the determinant argument of Lemma~\ref{lem:resultant}.
+Conditional on $\nu_1$, the transverse offsets
+$\nu_j-b_j\nu_1$ are independent and uniform. This bounds the
+additional line failure probability by $h^2/q$.
+
+Apply \citet[Lemma~4 and Theorem~5]{Kaltofen} over $\overline L$
+to each geometric factor of degree $a\Ge2$. The exceptional
+polynomial in $\nu,b$ has degree at most $2a^2$. Outside its zero
+set the exceptional polynomial in $\eta$ has degree at most
+$3a^4/2$. These results use exactly the section
+\eqref{eq:plane}, with the two plane variables interchanged in
+name. Linear factors already keep their degree. Summing the zero
+bounds and excluding $\eta=0$ gives the stated estimate.
+Distinctness follows from the squarefree line. Restriction
+commutes with coefficient Frobenius after monic normalization in
+$Y$, so the orbit products remain the ordinary factors.
+\end{proof}
+
+Let $R$ be monic of full $Y$-degree at most $h$, with $R_0$ squarefree.
+Factor $R(\eta x,Y)$ over $L$ by Theorem~\ref{thm:factor} and make
+its factors $A_i$ monic in $Y$. Their restrictions $A_i(0,Y)$
+are pairwise coprime and retain their respective positive degrees. Lift this list
+from the line to transverse degree $h$ by Lemma~\ref{lem:series}.
+For the resulting representatives $P_i$ require
+\begin{equation}\label{eq:checkplane}
+  \deg P_i=\deg A_i,\qquad P_i(\eta x,Y)=A_i(x,Y).
+\end{equation}
+The product then has degree at most $h$ and agrees with $R$ modulo
+$\mathfrak m^{h+1}$, hence equals $R$. Each $P_i$ is irreducible,
+since every nonconstant divisor has full $Y$-degree and stays
+nonconstant on the plane. Conversely, if the factors of $R$ retain
+irreducibility, uniqueness of the lift gives acceptance.
+Check degrees in the lifted arrays before copying the smaller
+tables. By \eqref{eq:ratio} the work outside plane factorization
+costs $\widetilde O(B_\ell(h)\log q)$ bits even on rejection.
+
+\subsection{Repeated factors}
+We need only one directional derivative in the plane algorithm.
+For a monic $S$ of full $Y$-degree $h$ write $A=S_Y$. Require
+$A_0\ne0$ and put $D_0=\gcd(S_0,A_0)$, made monic.
+If $D_0=1$, take $D=1$. Otherwise choose a uniform $\lambda\in L$
+until the two line factors are coprime,
+\begin{equation*}
+  \gcd\bigl(D_0,(S_0+\lambda A_0)/D_0\bigr)=1.
+\end{equation*}
+At each root of $D_0$ at most one $\lambda$ fails,
+since $S_0/D_0,A_0/D_0$ are coprime. Lift this pair for
+$S+\lambda A$ by Lemma~\ref{lem:series} to transverse degree $h$.
+For the first representative $D$ require $\deg D=\deg D_0$ and
+check that $D$ divides both $S$ and $A$.
+
+Every common divisor keeps its degree on the line after monic
+normalization. Thus an accepted $D$ is the monic gcd. Conversely,
+if the actual gcd restricts to $D_0$, it divides $S+\lambda A$
+with the prescribed line factor and uniqueness gives acceptance.
+The cost is $\widetilde O(B_\ell(h)\log q)$ bits in expectation,
+including the choices of $\lambda$.
+
+Put $R=S/D$. Its line restriction $S_0/\gcd(S_0,S_0')$ is
+squarefree and nonconstant. Factor $R$ using \eqref{eq:checkplane}.
+An irreducible factor $g$ of $S$ occurs in $R$ exactly once if
+$p\nmid e_g$ and $g_Y\ne0$, and is absent otherwise. This follows
+by taking orders at $g$ in $A$. Consequently for $g\mid R$ we have
+\begin{equation*}
+  A/D\equiv e_g R_Y\pmod g.
+\end{equation*}
+As in \eqref{eq:line}, recover the lowest nonzero digits $j_g$
+of these multiplicities on the line. Divide $S$ by
+$\prod_{g\mid R}g^{j_g}$ and require that every exponent of every
+nonzero term of the quotient be divisible by $p$. Over a perfect
+field this is exactly the test for a $p$-th power. It thus
+detects any missing factor with $p\nmid e_g$ and $g_Y=0$.
+Products and divisions fit the same table bound by
+Lemmas~\ref{lem:tables} and~\ref{lem:series}.
+
+\begin{corollary}\label{cor:ordinary}
+For $\ell\Ge3$ the complete factorization of $F$ over $K$ can
+be computed in Las Vegas expected bit time
+\begin{equation}\label{eq:many}
+   \widetilde O\bigl(M B_\ell(d)+dM^2\bigr).
+\end{equation}
+This is optimal up to logarithmic factors when $dM\Le B_\ell(d)$.
+With the subroutine in Corollary~\ref{cor:univariate} an alternative
+upper bound is $\widetilde O(M B_\ell(d)+U_K(3d))$.
+\end{corollary}
+
+\begin{proof}
+Store the leading coefficient and normalize the input. Work over
+the field $L$ chosen for \eqref{eq:plane}. At degree $h$ first check
+for a $p$-th power by the exponent test. If so, take its root and
+recurse directly. Otherwise draw a new section, require $\eta\ne0$
+and full $Y$-degree, and scale to a monic $S$. Run the derivative
+and plane tests above, repeating with fresh parameters on any
+failure. Extract the root of the remaining power if nonconstant.
+Undo the coordinate change on the root and the extracted factors,
+normalizing each in the original coordinates. This fixes the
+scalar uniquely, since leading coefficients multiply.
+Recurse on the root and combine the digits as in
+Proposition~\ref{prop:digits}.
+
+For success probability, apply Lemma~\ref{lem:plane} to the fixed
+product of the distinct irreducible factors before making the random
+choice. On the stated event all these factors have nonzero $Y$
+derivative and restrict on the line to pairwise coprime squarefree
+polynomials of full degree. At least one multiplicity is prime to
+$p$. Hence $A_0\ne0$ and orders at the roots show that the gcd
+restricts to $D_0$. The factors of $R$ stay irreducible on the
+plane, and the quotient passes the power test. The explicit zero
+bounds in Lemma~\ref{lem:plane} and $q>(3d+2)^{1000}$ give a
+positive uniform success probability.
+
+For nonconstant powers, \eqref{eq:root} costs
+$\widetilde O(B_\ell(h)\log q)$ bits after the single preparation,
+since $p\Le h$ and \eqref{eq:ratio} gives
+$pB_\ell(\lfloor h/p\rfloor)\Le2B_\ell(h)$.
+Sampling the $O(\ell)$ coordinates fits the same cost.
+The plane call takes expected
+$\widetilde O(h^2\log q+h(\log q)^2)$ bits. The remaining work
+fits the table bound and the degree falls by a factor of at least
+two at each recursion. Sorting and descending the resulting
+factors as in Theorem~\ref{thm:factor} fit \eqref{eq:many} by
+\eqref{eq:ratio}. In particular, when $L\ne K$, all coefficient
+lengths for descent are polylogarithmic.
+
+If $L=K$, use \eqref{eq:reduction} for each plane call and obtain
+the single root preparation by factoring $Z^p-\xi$ only when needed.
+The expected number of plane factorizations over all layers is $O(\log(d+2))$.
+If $L\ne K$, \eqref{eq:many} already gives the alternative bound.
+Finally, fixing the coefficient of $X_1^d$ to be one gives the
+output lower bound $\Omega(MB_\ell(d))$ as in
+Corollary~\ref{cor:tight}. For $d\Ge3$ the argument of
+Proposition~\ref{prop:reading} also applies to every monomial
+involving a variable other than $X_1$. Take that variable as $Y$
+and work over the polynomial ring in all the others. The monomial
+coefficient is coprime to $(X_1-1)g(X_1)$, so the same Eisenstein
+test applies to all $B_\ell(d)-(d+1)$ such entries.
+\end{proof}

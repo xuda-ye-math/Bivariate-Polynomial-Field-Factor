@@ -1,0 +1,18 @@
+\begin{algorithm}[!htbp]
+\caption{Recombination on a regular fiber}\label{alg:recombine}
+\Fn{\FRecombine{$f,\pi,(F_i(\pi))_{i=1}^r$}}{
+  $n\gets\deg_Y f$, \quad $e\gets\deg\pi$\;
+  Lift the product tree to $P$ in \eqref{eq:precision} by Lemma~\ref{lem:lift}\;
+  \While{\KwTrue}{
+    Draw $u$ and form the equations in \eqref{eq:first}\;
+    \If{$p\Le 3n^2$}{
+      Draw $6r$ distinct regular points and sample each $b_j$ independently as in \eqref{eq:traces}\;
+      Add the equations in \eqref{eq:second}\;
+    }
+    Compute a basis of the common kernel over $\mathbb F_p$\;
+    Group equal columns of the basis written as rows\;
+    Form the products $g_C$ modulo $P$ as in Lemma~\ref{lem:certificate}\;
+    \lIf{$\deg g_C=\deg_Y g_C$ for every group $C$}{\KwRet the list of $g_C$}
+  }
+}
+\end{algorithm}

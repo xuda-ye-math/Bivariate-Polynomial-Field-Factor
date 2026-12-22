@@ -1,0 +1,24 @@
+\begin{algorithm}[!htbp]
+\caption{Squarefree factorization over the working field}\label{alg:squarefree}
+\Fn{\FSquarefree{$H$}}{
+  $h\gets\deg H$\;
+  \While{\KwTrue}{
+    Draw a uniform integer $j$ from $0$ through $h$\;
+    \eIf{$j=0$}{
+      Choose a regular line, make $f$ monic and factor $f(0,Y)$ over $L$\;
+      Apply \FRecombine to this fiber with $\pi=T$\;
+    }{
+      Choose coordinates and $G$ as in \eqref{eq:shear}\;
+      \lIf{the direction is zero, $\deg_X H<h$ or $c_3=0$}{\KwContinue}
+      Form the monic transform $f$ and draw $\pi$ with degree given by \eqref{eq:cutoff}\;
+      \lIf{the fiber is not regular}{\KwContinue}
+      Factor $f\bmod\pi$ over $L[T]/(\pi)$\;
+      Remove all small factors and their blocks by Lemma~\ref{lem:small}\;
+      \lIf{the remaining count exceeds $h^{6/7}$}{\KwContinue}
+      \lIf{the residual degree is positive}{apply \FRecombine to the residual fiber}
+    }
+    Undo the changes of variables and normalize every recovered factor\;
+    \KwRet the factors and the original leading coefficient of $H$\;
+  }
+}
+\end{algorithm}

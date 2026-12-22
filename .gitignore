@@ -1,0 +1,20 @@
+# Private working notes, prototypes and local archives
+/.work/
+.directory
+.DS_Store
+*~
+
+# LaTeX intermediates. Keep Paper/main.pdf.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.thm
+*.toc
+*.xdv
+/texput.pdf
+/Paper/texput.pdf
