@@ -1,0 +1,151 @@
+\subsection{Numerical verification}\label{sec:earlydata}
+% PP 8_precision/4_experiments
+\input{appendices/c-data}
+We sampled $114{,}432$ inputs over prime fields. We assigned the first
+$r$ monic irreducibles cyclically to $s$ blocks, ordering by degree
+and then by the integer with their coefficients as base $p$ digits,
+constant term first. We drew the remaining coefficients by rejection
+sampling with fixed seeds of MT19937-64. Both tests used prefixes
+of the same lifts of the product.
+We checked every row on the block indicators, compared partitions at
+rank $r-s$ and verified all node products on the first draw per seed.
+The accompanying files give the code, seeds, ranks and timings.
+
+For each test let $m_*$ be the first precision with $N\Ge r-s$.
+Figure~\ref{fig:early} uses one block and $256$ draws at each of
+the $63$ sizes $8\Le r\Le256$ with $r\equiv0,1\pmod8$.
+Two orders past $m_*$ for power sums, at most three draws per size
+and test remained unresolved. Both middle order statistics were known.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1.35pt,y=4.65pt,every node/.style={font=\small}]
+  \foreach \v in {8,16,24,32}{
+    \draw[Rule!70,thin] (0,\v)--(256,\v);
+    \node[anchor=east] at (0,\v) {\v};
+  }
+  \draw[Ink,thin] (0,35)--(0,4)--(256,4);
+  \foreach \v in {8,32,64,96,128,160,192,224,256}{
+    \draw[Ink,thin] (\v,4)--(\v,3.35);
+    \node[anchor=north] at (\v,3.3) {\v};
+  }
+  \node[anchor=south] at (0,35) {$m$};
+  \node[anchor=west] at (261,4) {$r$};
+  \EarlyPowersCurve
+  \EarlyBothCurve
+  \foreach \u/\v/\w in \EarlyPowersPoints {
+    \ifdim\v pt>\w pt
+      \fill[Ink] (\u,\v) circle[radius=1.5pt];
+    \else
+      \fill[Ink] (\u,\v) circle[radius=.57pt];
+    \fi
+  }
+  \foreach \u/\v/\w in \EarlyBothPoints {
+    \ifdim\v pt>\w pt
+      \fill[Copper] (\u-1,\v-.29) rectangle (\u+1,\v+.29);
+    \else
+      \fill[Copper] (\u-.40,\v-.116) rectangle (\u+.40,\v+.116);
+    \fi
+  }
+  \node[anchor=west,text=Ink] at (259,33) {Power sums};
+  \node[anchor=west,text=Copper] at (259,28) {Both derivatives};
+\end{tikzpicture}
+\caption{Precision over $\mathbb F_2$ for one block. Steps give $m_*$
+from \eqref{eq:earlycounts}. Circles and squares give the median
+first recovery for power sums and both derivatives, respectively.
+Larger markers indicate medians above $m_*$.}
+\label{fig:early}
+\end{figure}
+
+The median was $m_*$ at 57 sizes for the power sums and at 59
+for both derivatives. In each remaining case it was $m_*+1$.
+To observe the transition over several fields we fixed $m=12$,
+$s=1$ and chose $r=N+1$ for each test. For $p=17,101$ the rows
+coincide, so each draw served both tests.
+Table~\ref{tab:earlyfields} gives the results.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+&&\multicolumn{3}{c}{Power sums}&\multicolumn{3}{c}{Both derivatives}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+$p$ & Uniform & $r$ & $m=12$ & $m=13$ & $r$ & $m=12$ & $m=13$\\
+\midrule
+\EarlyFields
+\bottomrule
+\end{tabular*}
+\caption{Recovery percentages for square systems on the quotient
+at $m=12$ and one order later, with $8{,}192$ draws per distinct
+fiber. The uniform column gives \eqref{eq:uniformrank} at $m=12$
+rounded to two decimals for both tests.}
+\label{tab:earlyfields}
+\end{table}
+\FloatBarrier
+\Needspace{8\baselineskip}
+
+To vary the row surplus, we kept the same binary fiber with $r=91$
+and $d=652$ and varied the number of blocks. We made $8{,}192$
+new draws for each partition through precision 22. At this sample
+size the standard error of a proportion under independent sampling
+is at most $0.56$ percentage points. Table~\ref{tab:earlyblocks}
+orders the tests by their surplus at $m_*$. For instance, with
+three surplus rows the two-block and four-block experiments give
+$87.78\%$ and $87.45\%$, against the uniform value $88.01\%$.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Test & $s$ & $m_*$ & $\Delta$ & Uniform & At $m_*$ & At $m_*+1$\\
+\midrule
+\EarlyBlocks
+\bottomrule
+\end{tabular*}
+\caption{Recovery percentages on one fixed fiber over $\mathbb F_2$.
+The uniform column gives the product in \eqref{eq:uniformrank}
+at $m_*$. The two tests use power sums alone or both derivatives.}
+\label{tab:earlyblocks}
+\end{table}
+
+Corollary~\ref{cor:earlyorder} uses only $r$ and gives the same
+precision for all four partitions. For power sums, $22{,}333$ of the
+$32{,}768$ inputs gave recovery at $m=20$ and $32{,}755$ at the
+prescribed $m=21$. For both derivatives the counts were $29{,}564$
+at $m=17$ and $32{,}767$ at the prescribed $m=18$. The latter
+includes all $8{,}192$ draws with $s=7$.
+
+The one failure with both derivatives at $m=18$ had $s=1$ and
+$f(T,0)\equiv T^{21}\pmod{T^{22}}$. Thus the simple fiber factor
+$Y$ still lifts to $Y$ modulo $T^{21}$. Its reversal is one at
+that precision, giving a zero column. At $m=22$ both matrices
+have rank 90.
+
+We timed one grouping attempt from a prepared fiber tree through
+lifting, forming the rows, elimination and grouping. We retained
+unsuccessful attempts and excluded sample generation, tree
+preparation, retries and exact reconstruction.
+The program uses ordinary polynomial products and Gaussian
+elimination. We used GCC 16.2.1 with optimization level 3 and
+native instructions on one core of an AMD Ryzen 9 9950X3D.
+For the first 31 draws at each of the five sizes in
+Table~\ref{tab:earlytime} we warmed up both tests, then timed
+five pairs in alternating order. We report the median over
+inputs of the five-run medians.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Precision}&\multicolumn{2}{c}{Time (ms)}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$r$ & $d$ & Power sums & Both & Power sums & Both\\
+\midrule
+\EarlyTimes
+\bottomrule
+\end{tabular*}
+\caption{Time for one grouping attempt over $\mathbb F_2$ at the
+precisions of Corollary~\ref{cor:earlyorder}.}
+\label{tab:earlytime}
+\end{table}
+\FloatBarrier

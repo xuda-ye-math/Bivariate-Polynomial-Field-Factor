@@ -1,0 +1,6 @@
+AMD Ryzen 9 9950X3D 16-Core Processor
+Linux x86_64
+c++ (GCC) 16.2.1 20260810
+-std=c++20 -O3 -march=native -Wall -Wextra
+CPU affinity [4]
+One thread, std::chrono::steady_clock, nanoseconds

@@ -1,0 +1,363 @@
+\section{Low-precision recombination}\label{sec:early}
+% PP 8_precision/1_tests
+Consider the regular line $T=0$ over $L=\mathbb F_q$ of characteristic
+$p$. Fix monic polynomials $g_1,\ldots,g_s$ of positive degrees
+$h_1,\ldots,h_s$ whose product is squarefree. Its $r$ monic
+irreducible factors form $s$ prescribed blocks, one for each $g_b$.
+Write
+\begin{equation*}
+ f=\prod_{b=1}^s f_b,\qquad f_b(0,Y)=g_b(Y),\qquad
+ \deg f_b=h_b,\qquad d=\sum_{b=1}^s h_b.
+\end{equation*}
+We ask when the lifts modulo $T^m$ identify the prescribed blocks.
+An $f_b$ may itself be reducible. The algorithm sees the product and
+the factored fiber, and the partition is used to measure recovery.
+
+\subsection{Two tests on the same lifts}
+Take $m\Ge2$. For the lift $F_i=F_i(T^m)$ of Section~\ref{sec:local}
+put $B_i=Z^{\deg_Y F_i}F_i(T,1/Z)$. It has constant term one in $Z$.
+For $1\Le k<t<m$ the entry of column $i$ is
+\begin{equation}\label{eq:earlyrows}
+ [T^t Z^k]\,
+ \begin{cases}
+   -Z(B_i)_Z/B_i & p\nmid k,\\
+   -T(B_i)_T/B_i & p\mid k,\ p\nmid t.
+ \end{cases}
+\end{equation}
+The power sum test takes just the first case. The second test takes
+both cases. Both omit pairs with $p\mid k$ and $p\mid t$.
+Multiplication by $T$ after differentiation makes $T\partial_T$
+well defined modulo $T^m$.
+
+Write $A$ for either matrix, $N$ for its number of rows and $H=m-2$.
+Counting by $t$ in the first case and deleting the pairs of multiples
+of $p$ from the full triangle in the second gives, respectively,
+\begin{equation}\label{eq:earlycounts}
+ N=\sum_{\ell=1}^H\bigl(\ell-\lfloor\ell/p\rfloor\bigr),
+ \qquad
+ N=\binom{H+1}{2}-\binom{\lfloor(H+1)/p\rfloor}{2}.
+\end{equation}
+In this appendix $W\subset L^r$ denotes the labels constant on the
+prescribed blocks. Within block $b$ the product of the $B_i$ is
+$Z^{h_b}f_b(T,1/Z)$ modulo $T^m$ by Lemma~\ref{lem:lift}. Its terms
+satisfy $t\Le k$. This condition is preserved by products, inversion
+of a series with constant term one and both Euler derivatives.
+Logarithmic derivatives add under multiplication. Hence $W\subseteq
+\ker A$, and the same argument keeps every actual factor indicator.
+Grouping equal columns of a kernel basis written in rows recovers
+the prescribed blocks precisely when
+\begin{equation}\label{eq:earlyrecovery}
+             \ker A=W,\qquad\text{equivalently}\qquad
+             \operatorname{rank}_L A=r-s.
+\end{equation}
+The certification at the end of Section~\ref{sec:local} applies
+even if recovery fails.
+
+For each geometric root $\alpha$ of the fiber let $x_\alpha(T)$ be
+its lift. Expanding the logarithmic derivatives of $1-x_\alpha Z$
+gives the contributions $x_\alpha^k$ and
+$T x'_\alpha x_\alpha^{k-1}$ to the two coefficients of $Z^k$.
+For a first variation $\delta x_\alpha$ the change in
+\eqref{eq:earlyrows} from this root is
+\begin{equation}\label{eq:earlyvariation}
+ \gamma[T^t]\,x_\alpha^{k-1}\delta x_\alpha,\qquad
+ \gamma=\begin{cases}
+ k & p\nmid k,\\
+ t & p\mid k,\ p\nmid t.
+ \end{cases}
+\end{equation}
+Indeed in the second case we apply $T\partial_T$
+to $x_\alpha^{k-1}\delta x_\alpha$.
+
+\begin{proposition}\label{prop:earlygeneric}
+For every prescribed fiber and partition, the generic rank of $A$
+is $\min(N,r-s)$. Here we vary the remaining coefficients of the $f_b$
+over $\overline L$ and compute rank over $\overline L$, keeping one
+column per original local irreducible over $L$.
+\end{proposition}
+
+\begin{proof}
+The upper bound follows from the indicators. Each root coefficient
+is polynomial in the parameters, since successive solution divides
+only by $g_b'(\alpha)\ne0$. It suffices to exhibit a nonzero minor
+of size $u=\min(N,r-s)$. Assume $u>0$.
+
+Choose one root per local irreducible. In each block reserve some
+of these roots as parents and one further root as a terminal vertex,
+with $u$ parents in all. Form one directed path per block, ordering
+the parents as specified below. Give every geometric root an
+independent slope $b_\alpha$, write $L_\alpha=\alpha+b_\alpha T$
+and specialize
+\begin{equation*}
+ f_b=\prod_\alpha(Y-L_\alpha)
+    +\epsilon T^2\sum_{(\alpha,\beta)}
+                 \prod_{\eta\ne\alpha,\beta}(Y-L_\eta).
+\end{equation*}
+The products range over roots of $g_b$ and the sum over edges of
+its path. This preserves the degree and the fiber.
+At $\epsilon=0$ all rows vanish. One edge contributes the variation
+$-T^2/(L_\alpha-L_\beta)$ at $\alpha$ and its negative at $\beta$.
+Putting
+\begin{equation*}
+ x=\frac{b_\beta-b_\alpha}{\alpha-\beta},\qquad
+ y=\alpha x+b_\alpha=\beta x+b_\beta,
+\end{equation*}
+we obtain from \eqref{eq:earlyvariation} the contribution on labels $z$
+\begin{equation*}
+ -\frac{\gamma}{\alpha-\beta}x^{t-k-1}y^{k-1}(z_\alpha-z_\beta).
+\end{equation*}
+Indeed $[T^{t-2}]\,L_\alpha^{k-1}/(1-xT)=x^{t-k-1}y^{k-1}$.
+Here $z_\alpha$ is the label of the local factor containing $\alpha$.
+The edge differences are independent since the paths form a forest.
+
+It remains to select $u$ monomials $x^{e-a}y^a$, with $e=t-2$
+and $a=k-1$, whose evaluations on the edges are independent.
+Take the lowest $u$ row degrees, allowing a partial last degree.
+Assign parents in decreasing order of degree. At degree $e$ at
+least $e+1$ parents remain since each smaller degree needs at least
+one row. By interpolation the allowed powers $X^a$ have independent
+evaluations on these distinct parents. Choose a nonsingular minor
+of the required size, retaining its powers and removing its parents.
+
+Within each block connect the parents in reverse assignment order
+and finish at its terminal vertex. In assignment order the child
+slope of an edge occurs in no later column. In a row of degree $e$
+its coefficient at power $e$ is $\alpha^a/(\alpha-\beta)^e$,
+independent of the parent slope. In the evaluation determinant
+extract the assigned powers of the child slopes in order. Each
+extraction forces the largest remaining degree. The resulting
+coefficient is the product of the selected minors up to sign and
+nonzero column factors. Thus the first variation has rank $u$,
+and a minor of $A$ has nonzero coefficient of $\epsilon^u$.
+\end{proof}
+
+\subsection{Relations among labels}
+% PP 8_precision/2_relations
+Fix the $g_b$ and draw all remaining coefficients of the $f_b$
+independently and uniformly in $L$, subject to the total degree
+bounds. Suppose $H\Ge1$ and $h_b\Ge H$ whenever block $b$ has more
+than one local factor. Singleton blocks give zero columns. We may
+omit them and their labels, leaving $r-s$ unchanged. In counts we
+keep $s$ as an upper bound on the number of remaining blocks.
+
+Represent a class $v\in L^r/W$ on block $b$ by the residue $v_b$
+modulo $g_b$ equal to the assigned scalar modulo each local factor.
+A different representative adds a constant on each block.
+A relation of height at most $a$ on $v_1,\ldots,v_j$ consists of
+polynomials $P_i,C_b\in L[Y]$ of degrees at most $a$ with
+\begin{equation}\label{eq:labelrelation}
+ \sum_{i=1}^j P_i v_{i,b}\equiv C_b\pmod{g_b}
+ \quad\text{for every }b,\qquad (P_1,\ldots,P_j)\ne0 .
+\end{equation}
+Existence is independent of representatives. Call a list free if
+it has no relation of height below $H$. The empty list is free.
+Height zero detects scalar dependence in the quotient.
+
+\begin{lemma}\label{lem:earlyfree}
+A free list of length $j$ lies in $\ker A/W$ with probability
+$q^{-jN}$.
+\end{lemma}
+
+\begin{proof}
+At order $t=\ell+1$ with $1\Le\ell\Le H$, condition on all lower
+orders of the blocks. The new coefficient in block $b$ is a uniform
+polynomial of degree at most $h_b-t$, with only zero allowed for a
+negative bound. Changing it by $D_b$ changes $[T^t]x_\alpha$ by
+$-D_b(\alpha)/g_b'(\alpha)$ at a root of $g_b$, by substitution
+modulo $T^{t+1}$. Thus the outputs at this order are affine in the
+new coefficients. By \eqref{eq:earlyvariation} the change for $v_i$
+in row $(k,t)$ is
+\begin{equation*}
+ -\gamma\sum_b\sum_{g_b(\alpha)=0}
+       \frac{\alpha^{k-1}v_{i,b}(\alpha)D_b(\alpha)}{g_b'(\alpha)} .
+\end{equation*}
+
+By interpolation, summing $U(\alpha)/g_b'(\alpha)$ over the roots
+extracts $[Y^{h_b-1}]\,(U\bmod g_b)$. The resulting multiplication
+pairing is nondegenerate. Pair a nonzero remainder of degree $u$
+with $Y^{h_b-1-u}$. The annihilator of the possible $D_b$ contains
+the remainders of degree at most $\ell-1$ by degree, and has
+dimension $h_b-(h_b-\ell)=\ell$, so these exhaust it.
+
+Absorb the nonzero $\gamma$ into the row weights. A nonzero
+dependence among the linear parts is therefore exactly a relation
+\eqref{eq:labelrelation} of height at most $\ell-1$ with $P_i$
+supported on the powers $Y^{k-1}$ tested on $v_i$ at this order.
+For a free list the affine map is surjective. Its output is uniform
+for every history. Multiply the probabilities of zero over the orders.
+\end{proof}
+
+\begin{lemma}\label{lem:earlyextension}
+Fix a free list of length $j$. At most $q^{(j+1+s)(a+1)}$ vectors
+extend it to a list with a relation of height at most $a<H$.
+If the enlarged list is independent and its least relation height
+is $\lambda<H$, the probability that it lies in $\ker A/W$ is at most
+\begin{equation*}
+                         q^{-jN-\lambda H/16}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Choose the $j+1$ coefficients on the labels in \eqref{eq:labelrelation}.
+The coefficient $P$ of the extra vector $v$ is nonzero by freedom.
+On block $b$ put $e=\deg\gcd(P,g_b)$. Compatibility fixes $C_b$
+modulo this gcd, leaving at most $q^{a+1-e}$ choices. Each gives
+at most $q^e$ possibilities for $v_b$, since the kernel of
+multiplication by $P$ consists of multiples of $g_b/\gcd(P,g_b)$.
+Restricting to local labels and taking classes gives the count.
+
+For the probability bound keep the full chosen test on the free
+list and only the power sums on $v$. Write
+$b(\ell)=\ell-\lfloor\ell/p\rfloor$ for $\ell>0$, and zero otherwise.
+The old rows retain their full conditional rank. For $\ell\Le\lambda$
+all $b(\ell)$ new rows also increase the rank, by the dependence
+criterion in the proof of Lemma~\ref{lem:earlyfree}. If
+$\lambda\Ge H/4$ their total contribution is at least
+$\lambda^2/4\Ge\lambda H/16$.
+
+Suppose $1\Le\lambda<H/4$. Fix a shortest relation. For any
+dependence at $\ell\Le H-\lambda$, eliminate the coefficient of $v$
+between the two relations by cross multiplication. The resulting
+coefficients on the free list vanish since their degrees are at most
+$\ell-1+\lambda<H$. The resulting remainders also vanish as
+polynomials since their degrees are below $h_b$. Hence the two
+tuples, including their remainders, are proportional over $L(Y)$.
+
+Choose a degree $\lambda$ component of the shortest tuple. Divide
+the corresponding component of the other tuple by it and subtract
+the quotient times the shortest tuple. The difference still satisfies
+the congruences and lies on the same line. If nonzero, its selected
+component has degree below $\lambda$, hence so do all components.
+Its coefficient on $v$ would be nonzero, contradicting minimality.
+Thus each dependence is a polynomial multiple of the shortest tuple.
+
+For $\lambda<\ell\Le H-\lambda$ the multiplier has degree at
+most $\ell-1-\lambda$.
+Projection to the coefficient of $v$ is injective by freedom.
+The leading degrees in its image lie in an interval of length
+$\ell-\lambda$ and avoid $-1$ modulo $p$, since only power sums
+are used on $v$. An echelon basis has distinct leading degrees.
+The dependence space thus has dimension at most $b(\ell-\lambda)$.
+The additional rank through layer $H-\lambda$ is at least
+\begin{equation*}
+ \sum_{\ell=1}^{H-\lambda}\bigl(b(\ell)-b(\ell-\lambda)\bigr)
+ =\sum_{\ell=H-2\lambda+1}^{H-\lambda} b(\ell)
+ \Ge \lambda(H-2\lambda)/2\Ge\lambda H/4.
+\end{equation*}
+An affine test of rank $u$ vanishes with conditional probability at
+most $q^{-u}$, including the inconsistent case. Multiplication gives
+the claim, since independence excludes $\lambda=0$.
+\end{proof}
+
+\subsection{The critical probability}
+% PP 8_precision/3_probability
+Fix $q,s$ and let $H=m-2$ tend to infinity under the preceding
+coefficient model and degree conditions. The row surplus is
+$\Delta=N-(r-s)$. By \eqref{eq:earlyrecovery} recovery is
+impossible for $\Delta<0$.
+
+\begin{theorem}\label{thm:critical}
+For either test with $\Delta\Ge0$, uniformly in the prescribed fiber
+and partition,
+\begin{equation}\label{eq:uniformrank}
+ \biggl|\Pr(\ker A=W)-\prod_{i=\Delta+1}^{N}(1-q^{-i})\biggr|
+ \Le q^{-\Omega(H)}.
+\end{equation}
+For fixed $\Delta\Ge0$ the recovery probability therefore tends
+to $\prod_{i>\Delta}(1-q^{-i})$.
+\end{theorem}
+
+\begin{proof}
+Compare $D=\dim(\ker A/W)$ with the nullity of a uniform matrix
+with $N$ rows and $r-s$ columns. The number of ordered independent
+$k$-tuples in dimension $u$ is
+\begin{equation*}
+                       I_k(u)=\prod_{i=0}^{k-1}(q^u-q^i).
+\end{equation*}
+The uniform matrix kills each independent tuple with probability
+$q^{-kN}$. For free tuples this agrees with Lemma~\ref{lem:earlyfree}.
+In any other independent tuple mark a maximal free sublist of length
+$j<k$. Each remaining vector has a least relation height with this
+sublist. Let $\lambda$ be the largest such height.
+There are at most $2^k$ ways to mark the positions
+and at most $q^{j(r-s)}$ ways to fill them. Count the other vectors
+by Lemma~\ref{lem:earlyextension} and apply its probability bound
+to one attaining $\lambda$. This bound also dominates $q^{-kN}$
+since $N\Ge H^2/4$ by \eqref{eq:earlycounts}. We obtain
+\begin{equation*}
+ \bigl|\mathbb E I_k(D)-I_k(r-s)q^{-kN}\bigr|
+ \Le 2^k\sum_{j=0}^{k-1}\sum_{\lambda=1}^{H-1}
+ q^{-j\Delta+(k-j)(j+1+s)(\lambda+1)-\lambda H/16}.
+\end{equation*}
+For $k\Le a=\lfloor\sqrt H/16\rfloor$ and all large $H$ the
+positive term in the exponent is at most
+$2k(k+s)\lambda\Le\lambda H/32$. The error in these expected
+counts is thus $q^{-\Omega(H)}$ uniformly through $k=a$.
+
+To recover the probability of nullity zero, let
+$G(u,k)=I_k(u)/I_k(k)$ count the $k$-dimensional subspaces, and
+set $G(u,-1)=0$. With $u>0$, fix a line. Subspaces containing it
+give $(k-1)$-spaces in the quotient. Each $k$-space in the quotient
+has $q^k$ lifts disjoint from the line, by taking graphs. Thus
+$G(u,k)=q^kG(u-1,k)+G(u-1,k-1)$. Substituting cancels adjacent
+terms and gives
+\begin{equation*}
+ \sum_{k=0}^b(-1)^kq^{k(k-1)/2}G(u,k)
+ =\begin{cases}
+     1 & u=0,\\
+     (-1)^b q^{b(b+1)/2}G(u-1,b) & u>0 .
+   \end{cases}
+\end{equation*}
+Even truncations bound the indicator of $u=0$ from above and odd
+ones from below. The absolute coefficients of $I_k(u)$ are
+\begin{equation*}
+ \frac{q^{k(k-1)/2}}{I_k(k)}
+ =\frac{q^{-k(k+1)/2}}{\prod_{i=1}^k(1-q^{-i})}.
+\end{equation*}
+These are summable since the denominator on the right tends to a
+positive limit. For $b=a,a-1$ the expected bounds for the two
+nullities thus differ by at most $q^{-\Omega(H)}$. For the uniform
+matrix the gap between its two bounds is $O(q^{-a(a+1)/2})$
+since $I_a(r-s)q^{-aN}\Le1$. This proves the comparison, as the
+gap too is $q^{-\Omega(H)}$. Exposing the uniform columns in order
+gives the product in \eqref{eq:uniformrank}, including the empty
+product when $r=s$.
+\end{proof}
+
+\begin{corollary}\label{cor:earlyorder}
+Fix $q$ and $s$. Take the first precision with at least $r-1$ rows
+and add one order. This choice does not require $s$. For power sums
+and both derivatives, respectively, it gives
+\begin{equation*}
+ m=\sqrt{\frac{2r}{1-1/p}}+O(1),\qquad
+ m=\sqrt{\frac{2r}{1-1/p^2}}+O(1).
+\end{equation*}
+As $r\to\infty$, if the degree conditions hold at this precision,
+the probability of failing to recover the specified blocks is at
+most $q^{-\Omega(\sqrt r)}$. Given $f\bmod T^m$ and the factored
+fiber, forming the groups takes $\widetilde O(d\sqrt r+r^\omega)$
+bit operations.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:earlycounts} the quadratic terms of $N$ are
+$(1-1/p)H^2/2$ and $(1-1/p^2)H^2/2$ with errors $O(H)$.
+The last order adds at least $H/2$ rows. Apply
+Theorem~\ref{thm:critical} and use
+$\sum_{i>\Delta}q^{-i}=q^{-\Delta}/(q-1)$.
+
+Lemma~\ref{lem:lift} gives the lifts in $\widetilde O(dm)$ bits.
+For each column a rectangle of lengths $m,m$ suffices for the
+two divisions, costing $\widetilde O(m^2)$ bits. There are $O(r)$
+rows. Over fixed $L$, expansion in a prime field basis changes
+both dimensions by a constant factor. A prime field basis of the
+solution space suffices to test equality of coordinates. Apply
+Lemma~\ref{lem:kernel} and sort the columns.
+\end{proof}
+
+This cost concerns grouping alone. For a fixed input the required
+precision can be much higher. For example, let $Q>1$ be a power of
+$q$. The polynomial $Y^Q-Y-T$ is irreducible since it is linear
+in $T$ with unit leading coefficient. Its fiber at zero is squarefree
+with at least $q$ local factors. Each branch equals $\alpha-T$
+modulo $T^Q$, so every row of either test vanishes for $m\Le Q$.

@@ -3,7 +3,7 @@
 **[Xuda Ye](https://xuda-ye.com/)** · Purdue University, Mathematics<br>
 **Zhihan Zhang** · Université de Montréal, Computer Science and Operations Research
 
-[Paper (PDF)](Paper/main.pdf) · [LaTeX](Paper/main.tex) · [Modular proofs](Pseudo-Proofs/README.md) · [References](Paper/references.bib) · [BibTeX](citation.bib)
+[Paper (PDF)](Paper/main.pdf) · [LaTeX](Paper/main.tex) · [Modular proofs](Pseudo-Proofs/README.md) · [Numerical experiments](Codes/README.md) · [References](Paper/references.bib) · [BibTeX](citation.bib)
 
 [English](#english) · [中文](#中文)
 
@@ -25,11 +25,17 @@ Over $\mathbb F_5$, the polynomial $Y^2-X-1$ is irreducible because it is linear
 
 | Step | Method | Paper |
 | --- | --- | --- |
-| [Recombine local factors](Paper/algorithms/recombine.tex) | Project logarithmic derivatives, add trace equations in small characteristic and certify the groups exactly. | ``2–4 |
-| [Factor a squarefree polynomial](Paper/algorithms/squarefree.tex) | Use a cubic change of coordinates and remove small factors. A count of short Frobenius cycles controls the remaining system size. | ``5–7 |
-| [Return the factorization over $K$](Paper/algorithms/factor.tex) | Recover multiplicities and multiply conjugate factors to descend to the input field. | `8 |
+| [Recombine local factors](Paper/algorithms/recombine.tex) | Project logarithmic derivatives, add trace equations in small characteristic and certify the groups exactly. | Sections 2–4 |
+| [Factor a squarefree polynomial](Paper/algorithms/squarefree.tex) | Use a cubic change of coordinates and remove small factors. A count of short Frobenius cycles controls the remaining system size. | Sections 5–7 |
+| [Return the factorization over $K$](Paper/algorithms/factor.tex) | Recover multiplicities and multiply conjugate factors to descend to the input field. | Section 8 |
 
 [Appendix A](Paper/appendices/a-planes.tex) treats ordinary factorization in three or more variables. [Appendix B](Paper/appendices/b-absolute.tex) treats absolute factorization in that setting when $M$ is polylogarithmic in the number of coefficients.
+
+### How early can the groups be recovered?
+
+[Appendix C](Paper/appendices/c-precision.tex) fixes a squarefree fiber over a fixed field and partitions its $r$ local factors into a fixed number of blocks. The remaining coefficients of each block are independent and uniform subject to its total degree. With each nonsingleton block of degree at least $m-2$, we give the probability of recovery at the critical precision. One order past the first precision with $r-1$ or more rows gives $m=O(\sqrt r)$ and an exponentially small failure probability in $\sqrt r$.
+
+The [numerical checks](Paper/appendices/c-experiments.tex) cover 114,432 draws over five prime fields. The [code and data](Codes/README.md) reproduce the figure and tables. Timings cover a single grouping attempt.
 
 The [proof guide](Pseudo-Proofs/README.md) links each result to its prerequisites. For earlier complexity bounds, see [Section 1.2](Paper/sections/01-introduction.tex). The [declaration of AI use](Paper/sections/ai-use.tex) appears on page 26.
 
@@ -56,6 +62,12 @@ $$
 | [恢复基域上的分解](Paper/algorithms/factor.tex) | 恢复重数，对共轭因子取积，降回输入域。 | 第 8 节 |
 
 [附录 A](Paper/appendices/a-planes.tex) 讨论三个及以上变量的普通分解。[附录 B](Paper/appendices/b-absolute.tex) 在同一情形下讨论绝对分解，假设 $M$ 至多为系数个数的对数的固定次幂。
+
+### 何时可以提前重组
+
+[附录 C](Paper/appendices/c-precision.tex) 在固定有限域上固定一个无重截面，把 $r$ 个局部因子分成固定数目的块。各块的其余系数在总次数限制下独立均匀选取。假设每个含多个局部因子的块的次数至少为 $m-2$，我们给出临界精度处的分组恢复概率。首次取得至少 $r-1$ 行后再提升一阶，所需精度为 $m=O(\sqrt r)$，失败概率随 $\sqrt r$ 指数衰减。
+
+[数值验证](Paper/appendices/c-experiments.tex) 覆盖五个素域上的 114,432 次抽样。[代码及数据](Codes/README.md) 可复现图表。计时仅涵盖一次分组尝试。
 
 [模块化证明](Pseudo-Proofs/README.md) 列出各结论的依赖关系与阅读顺序。[第 1.2 节](Paper/sections/01-introduction.tex) 比较了已有的复杂度界。[AI 使用说明](Paper/sections/ai-use.tex) 见论文第 26 页。
 

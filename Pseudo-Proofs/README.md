@@ -15,6 +15,7 @@ The proof first reduces the number of local factors by a cubic change of coordin
 * [Ordinary factorization in more variables](6_multivariate/3_ordinary.md#6_multivariate/3_ordinary::cor::ordinary) takes $\widetilde O(M\binom{d+r}{r}+dM^2)$ expected bits for $r\ge3$ in the total degree format.
 * [Bivariate](5_absolute/6_fields.md#5_absolute/6_fields::thm::absolute) and [multivariate](6_multivariate/5_absolute.md#6_multivariate/5_absolute::cor::absolute) absolute factorization give one representative per orbit, the least coefficient field and an explicit generator of the constant field. These results assume that $M$ is polylogarithmic in the number of coefficients and take quasi-linear expected bit time in that number.
 * [All splitting types](7_extensions/2_factors.md#7_extensions/2_factors::cor::extensions) can be tabulated within the same small-field bound. A table contains an actual representative for every possible splitting of each ordinary factor.
+* [Low-precision recombination](8_precision/3_probability.md#8_precision/3_probability::thm::critical) on a fixed regular line needs only $O(\sqrt r)$ orders for grouping with high probability under a random coefficient model with a fixed number of prescribed blocks. Here $r$ counts the local factors. This separate result uses no random choice of coordinates. [Numerical checks](8_precision/4_experiments.md) include the [code and data](../Codes/README.md).
 
 For the [comparison with earlier bounds](3_ordinary/6_tightness.md#3_ordinary/6_tightness::rem::comparison), the classical univariate cost over a fixed field is $d^{3/2+o(1)}$ expected bit operations. The bivariate reduction by Hensel lifting and recombination gives a comparison bound of $\widetilde O(d^3)$ on each fixed input.
 
@@ -58,6 +59,10 @@ flowchart TD
     F5["6.5_absolute.md"]
     G1["7.1_subfields.md"]
     G2["7.2_factors.md"]
+    H1["8.1_tests.md"]
+    H2["8.2_relations.md"]
+    H3["8.3_probability.md"]
+    H4["8.4_experiments.md"]
     A1 --> A2
     R --> A2
     A2 --> A3
@@ -106,6 +111,10 @@ flowchart TD
     E6 --> G2
     F5 --> G2
     G1 --> G2
+    A4 --> H1
+    H1 --> H2
+    H2 --> H3
+    H3 --> H4
 ```
 
 ## File Overview
@@ -144,6 +153,10 @@ flowchart TD
 | [6_multivariate/5_absolute.md](6_multivariate/5_absolute.md) | Absolute representatives and the constant field | [`cor::absolute`](6_multivariate/5_absolute.md#6_multivariate/5_absolute::cor::absolute), [`lem::plane`](6_multivariate/5_absolute.md#6_multivariate/5_absolute::lem::plane), [`lem::representative`](6_multivariate/5_absolute.md#6_multivariate/5_absolute::lem::representative) |
 | [7_extensions/1_subfields.md](7_extensions/1_subfields.md) | A common system of subfields | [`lem::bases`](7_extensions/1_subfields.md#7_extensions/1_subfields::lem::bases), [`lem::arithmetic`](7_extensions/1_subfields.md#7_extensions/1_subfields::lem::arithmetic), [`lem::gcd`](7_extensions/1_subfields.md#7_extensions/1_subfields::lem::gcd) |
 | [7_extensions/2_factors.md](7_extensions/2_factors.md) | All splitting types at once | [`cor::extensions`](7_extensions/2_factors.md#7_extensions/2_factors::cor::extensions), [`lem::labels`](7_extensions/2_factors.md#7_extensions/2_factors::lem::labels), [`lem::step`](7_extensions/2_factors.md#7_extensions/2_factors::lem::step) |
+| [8_precision/1_tests.md](8_precision/1_tests.md) | Truncated power sums and two derivatives | [`def::rows`](8_precision/1_tests.md#8_precision/1_tests::def::rows), [`lem::grouping`](8_precision/1_tests.md#8_precision/1_tests::lem::grouping), [`prop::generic`](8_precision/1_tests.md#8_precision/1_tests::prop::generic) |
+| [8_precision/2_relations.md](8_precision/2_relations.md) | Conditional rank and polynomial relations | [`as::sampling`](8_precision/2_relations.md#8_precision/2_relations::as::sampling), [`lem::layer`](8_precision/2_relations.md#8_precision/2_relations::lem::layer), [`lem::extension`](8_precision/2_relations.md#8_precision/2_relations::lem::extension) |
+| [8_precision/3_probability.md](8_precision/3_probability.md) | Recovery at the critical precision | [`lem::moments`](8_precision/3_probability.md#8_precision/3_probability::lem::moments), [`thm::critical`](8_precision/3_probability.md#8_precision/3_probability::thm::critical), [`cor::precision`](8_precision/3_probability.md#8_precision/3_probability::cor::precision) |
+| [8_precision/4_experiments.md](8_precision/4_experiments.md) | Numerical checks | [`def::protocol`](8_precision/4_experiments.md#8_precision/4_experiments::def::protocol), [`rem::fields`](8_precision/4_experiments.md#8_precision/4_experiments::rem::fields), [`rem::blocks`](8_precision/4_experiments.md#8_precision/4_experiments::rem::blocks) |
 
 ## Reading Order
 
@@ -157,3 +170,4 @@ For the main result read the first four entries, with the sources at hand as nee
 6. **Absolute factors**  [norm](5_absolute/1_norm.md) → [trace table](5_absolute/2_trace_table.md) → [small](5_absolute/3_small.md) → [large](5_absolute/4_large.md) → [orbits](5_absolute/5_orbits.md) → [fields](5_absolute/6_fields.md)
 7. **More variables**  [tables](6_multivariate/1_tables.md) → [planes](6_multivariate/2_planes.md) → [ordinary](6_multivariate/3_ordinary.md) → [norms](6_multivariate/4_norms.md) → [absolute](6_multivariate/5_absolute.md)
 8. **Extensions**  [subfields](7_extensions/1_subfields.md) → [factors](7_extensions/2_factors.md)
+9. **Low precision**  [tests](8_precision/1_tests.md) → [relations](8_precision/2_relations.md) → [probability](8_precision/3_probability.md) → [experiments](8_precision/4_experiments.md)
