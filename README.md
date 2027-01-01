@@ -5,9 +5,7 @@
 **[Xuda Ye](https://xuda-ye.com/)** · Purdue University, Mathematics<br>
 **Zhihan Zhang** · Université de Montréal, Computer Science and Operations Research
 
-[Paper (PDF)](Paper/main.pdf) · [LaTeX](Paper/main.tex) · [Modular proofs](Pseudo-Proofs/README.md) · [Numerical experiments](Codes/README.md) · [References](Paper/references.bib) · [BibTeX](citation.bib)
-
-[English](#english) · [中文](#中文)
+[Paper (PDF)](Paper/main.pdf)
 
 ## English
 
