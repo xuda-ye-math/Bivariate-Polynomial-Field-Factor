@@ -1,5 +1,7 @@
 # Factoring Bivariate Polynomials over Finite Fields
 
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.07764-006f73.svg)](https://hexagonmath.org/2612.07764v1)
+
 **[Xuda Ye](https://xuda-ye.com/)** · Purdue University, Mathematics<br>
 **Zhihan Zhang** · Université de Montréal, Computer Science and Operations Research
 
